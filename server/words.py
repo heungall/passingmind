@@ -2,7 +2,7 @@
 from kiwipiepy import Kiwi
 
 # 단어 뽑기 규칙 번호. 앱의 WORDS_VERSION(src/wordFill.ts)과 맞춘다. /health에 보여서 서버가 새 규칙으로 도는지 확인한다.
-RULES_VERSION = "3"
+RULES_VERSION = "4"
 
 # 명사(NNG 일반, NNP 고유)와 외국어(SL)만 쓴다. 것·수·때 같은 의존명사(NNB)는 저절로 빠진다.
 KEEP_TAGS = {"NNG", "NNP", "SL"}
