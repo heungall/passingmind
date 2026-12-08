@@ -391,7 +391,9 @@ h2 {
   position: relative;
   font: inherit;
   font-size: var(--fs-m);
-  aspect-ratio: 1;
+  width: var(--sp-3);
+  height: var(--sp-3);
+  justify-self: center;
   border: none;
   border-radius: 999px;
   background: none;
