@@ -1,5 +1,5 @@
 import { collection, doc, getDocs, writeBatch } from 'firebase/firestore'
-import { db } from './firebase'
+import { auth, db } from './firebase'
 import {
   clearLegacy,
   loadLegacy,
@@ -10,30 +10,9 @@ import {
   savePending,
 } from './thoughtStore'
 import type { Thought } from './types'
-
-/**
- * 같은 생각을 두 기기에서 따로 바꿨을 때 합친다.
- * 고친 기록과 덧붙인 생각은 늘어나기만 하므로, 양쪽 것을 모두 모아 일시 순서로 놓는다.
- */
-export function mergeThought(a: Thought, b: Thought): Thought {
-  const revisions = new Map([...a.revisions, ...b.revisions].map((r) => [`${r.at}|${r.text}`, r]))
-  const appended = new Map([...a.appended, ...b.appended].map((x) => [`${x.createdAt}|${x.text}`, x]))
-  return normalize({
-    ...a,
-    revisions: [...revisions.values()].sort((x, y) => x.at.localeCompare(y.at)),
-    appended: [...appended.values()].sort((x, y) => x.createdAt.localeCompare(y.createdAt)),
-  })
-}
-
-/** 두 목록을 id로 합친다. */
-export function mergeLists(a: Thought[], b: Thought[]): Thought[] {
-  const byId = new Map(a.map((t) => [t.id, t]))
-  for (const t of b) {
-    const mine = byId.get(t.id)
-    byId.set(t.id, mine ? mergeThought(mine, t) : t)
-  }
-  return [...byId.values()]
-}
+import { mergeLists } from './merge'
+import { applyWords, requestWords, textsMissingWords } from './wordFill'
+import { WORDS_URL, wakeServer } from './wordsApi'
 
 /** 이 계정의 생각이 모인 곳: users/{uid}/thoughts */
 const thoughtsOf = (userId: string) => collection(db!, 'users', userId, 'thoughts')
@@ -122,6 +101,44 @@ export function createThoughtStore(userId: string) {
     emit()
   }
 
+  let analyzing = false
+  let analyzeAgain = false
+
+  /**
+   * 아직 단어를 못 뽑은 글들의 단어를 서버에서 받아 채운다.
+   * 저장과는 따로 돌아서, 서버가 잠들어 있어도 저장은 기다리지 않는다. 실패하면 다음에 다시 한다.
+   */
+  async function analyze() {
+    if (!WORDS_URL) return
+    if (analyzing) {
+      analyzeAgain = true // 하는 동안 새 글이 생겼으면 끝나고 한 번 더
+      return
+    }
+    analyzing = true
+    try {
+      do {
+        analyzeAgain = false
+        const texts = textsMissingWords(thoughts)
+        if (texts.length === 0) break
+        const token = await auth?.currentUser?.getIdToken()
+        if (!token) break
+        const { words, failed } = await requestWords(WORDS_URL, token, texts)
+        if (words.size > 0) {
+          const result = applyWords(thoughts, words)
+          if (result.changed.length > 0 && saveLocal(userId, result.thoughts)) {
+            thoughts = result.thoughts
+            setPending(new Set([...pending, ...result.changed]))
+            emit()
+            void enqueue(push)
+          }
+        }
+        if (failed) break // 앱을 다시 열거나 인터넷이 다시 될 때 또 해 본다
+      } while (analyzeAgain)
+    } finally {
+      analyzing = false
+    }
+  }
+
   /** 계정 것을 가져와 합치고, 계정과 다른 것을 올린다. */
   async function pull() {
     const remote = await fetchRemote(userId)
@@ -149,15 +166,20 @@ export function createThoughtStore(userId: string) {
       setPending(new Set([...pending, ...changedIds]))
       emit()
       void enqueue(push)
+      void analyze()
       return true
     },
 
     /** 계정과 맞추기 시작한다. 돌려주는 함수를 부르면 멈춘다. */
     start() {
-      const sync = () => void enqueue(pull)
+      const sync = () => {
+        void enqueue(pull)
+        void analyze()
+      }
       const onVisible = () => document.visibilityState === 'visible' && sync()
       window.addEventListener('online', sync)
       document.addEventListener('visibilitychange', onVisible)
+      wakeServer() // 쓰는 사이에 단어 서버가 깨어나도록 앱을 열 때 한 번 부른다
       sync()
       return () => {
         window.removeEventListener('online', sync)

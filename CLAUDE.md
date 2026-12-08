@@ -9,7 +9,7 @@ Passing mind: 스쳐 지나가는 생각을 기록하고, 생각 속 단어로 �
 생각이 늘 스쳐 지나간다고 느끼는 사람. 주로 휴대폰으로 쓰고, 로그인해서 컴퓨터에서도 같은 생각을 본다. 로그인은 한 번 하면 계속 유지된다.
 
 ## 명령
-Vite + React + TypeScript. `npm run dev` (개발 서버, 5173), `npm run build` (타입 검사 + 빌드). 로그인은 Firebase 구글 로그인. 생각은 이 기기(localStorage, 계정별 키 `passingmind.thoughts.<uid>`)에 먼저 저장하고 `src/sync.ts`가 Firestore(`users/{uid}/thoughts`)로 올리고 합친다. Firebase 설정은 `.env.local`(예시 `.env.example`), 보안 규칙은 `firestore.rules`. `src/sampleThoughts.ts`의 예시 데이터는 지금 화면에서 쓰지 않는다.
+Vite + React + TypeScript. `npm run dev` (개발 서버, 5173), `npm run build` (타입 검사 + 빌드). 로그인은 Firebase 구글 로그인. 생각은 이 기기(localStorage, 계정별 키 `passingmind.thoughts.<uid>`)에 먼저 저장하고 `src/sync.ts`가 Firestore(`users/{uid}/thoughts`)로 올리고 합친다. Firebase 설정은 `.env.local`(예시 `.env.example`), 보안 규칙은 `firestore.rules`. 단어 뽑기는 `server/`(파이썬 + Kiwi, Render)가 하고, 앱은 `src/wordFill.ts`로 글마다 `words`를 채운다(주소는 `VITE_WORDS_API_URL`). 배포 순서는 [DEPLOY.md](DEPLOY.md). `src/sampleThoughts.ts`의 예시 데이터는 지금 화면에서 쓰지 않는다.
 
 ## 매번 지킬 것
 - 생각을 쓴 일시(날짜와 몇 시 몇 분)는 자동으로 기록한다. 감정 단어는 선택이고 자유롭게 쓴다.

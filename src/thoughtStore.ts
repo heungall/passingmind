@@ -16,6 +16,7 @@ export function normalize(item: Thought & { emotion?: string; canceled?: boolean
   return {
     id: item.id,
     text: item.text,
+    ...(Array.isArray(item.words) && { words: item.words }),
     emotions: Array.isArray(item.emotions) ? item.emotions : item.emotion ? [item.emotion] : [],
     createdAt: item.createdAt,
     revisions: Array.isArray(item.revisions) ? item.revisions : [],

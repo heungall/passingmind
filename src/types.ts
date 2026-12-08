@@ -2,18 +2,24 @@
 export interface Revision {
   text: string
   at: string // ISO 일시
+  /** 이 글에서 뽑은 단어. 없으면 아직 못 뽑은 것이고, 빈 목록이면 뽑았는데 단어가 없는 것이다. */
+  words?: string[]
 }
 
 /** 예전 생각 아래에 이어 붙인 생각 */
 export interface Appended {
   text: string
   createdAt: string // ISO 일시
+  /** 이 글에서 뽑은 단어 (Revision.words와 같다) */
+  words?: string[]
 }
 
 export interface Thought {
   id: string
   /** 처음 쓴 내용. 고쳐도 지우지 않는다. */
   text: string
+  /** 처음 쓴 내용에서 뽑은 단어 (Revision.words와 같다) */
+  words?: string[]
   /** 감정 단어(선택). 여러 개를 고를 수 있고, 안 적으면 빈 목록이다. */
   emotions: string[]
   createdAt: string // ISO 일시
