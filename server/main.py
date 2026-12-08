@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from auth import verify_firebase_token
-from words import extract_words, load_kiwi
+from words import RULES_VERSION, extract_words, load_kiwi
 
 PROJECT_ID = os.environ.get("FIREBASE_PROJECT_ID", "")
 # 앱 주소들. 쉼표로 나눈다. 예: http://localhost:5173,https://xxx.web.app
@@ -61,7 +61,7 @@ class WordsResponse(BaseModel):
 @app.get("/health")
 def health() -> dict[str, str]:
     """서버가 깨어 있는지 확인한다. 앱을 열 때 한 번 불러서 잠든 서버를 깨운다."""
-    return {"status": "ok"}
+    return {"status": "ok", "rules": RULES_VERSION}
 
 
 @app.post("/words", response_model=WordsResponse)
