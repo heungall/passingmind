@@ -64,7 +64,7 @@ h2 {
   font: inherit;
   color: inherit;
   border: 1px solid var(--color-line);
-  border-radius: 10px;
+  border-radius: 8px;
   padding: var(--sp-1) var(--sp-2);
   background: var(--color-card);
   resize: vertical;
@@ -135,7 +135,7 @@ h2 {
   font: inherit;
   font-weight: 700;
   border: none;
-  border-radius: 10px;
+  border-radius: 8px;
   margin-top: var(--sp-1);
   padding: 10px;
   background: var(--color-sage);
@@ -151,20 +151,33 @@ h2 {
 }
 
 /* 리스트 */
+/* 지나간 생각은 흰 종이 한 장이다. 날짜는 하루에 한 번, 생각 사이는 옅은 선으로 나눈다. */
 .list {
   list-style: none;
-  padding: 0;
+  padding: 0 var(--sp-2);
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
+  background: var(--color-card);
+  border-radius: 16px;
+}
+
+.day-head h3 {
+  margin: 0;
+  padding: var(--sp-2) 0 var(--sp-1);
+  font-size: var(--fs-s);
+  font-weight: 700;
+}
+
+.day-head:not(:first-child) h3 {
+  border-top: 1px solid var(--color-line);
 }
 
 .card {
-  background: var(--color-card);
-  border: 1px solid var(--color-card);
-  border-radius: 16px;
-  padding: var(--sp-2);
+  padding: var(--sp-1) 0 var(--sp-2);
+  border-top: 1px solid var(--color-line);
+}
+
+.day-head + .card {
+  border-top: none;
 }
 
 .card-meta {
@@ -218,6 +231,23 @@ h2 {
   margin-top: var(--sp-2);
 }
 
+/* 복사하기, 고치기, 덧붙이기는 글자만 둔다. 누르면 세이지색이 된다. */
+.card > .card-actions {
+  gap: var(--sp-2);
+  margin-top: var(--sp-1);
+}
+
+.card > .card-actions .action {
+  border: none;
+  background: none;
+  padding: 4px 0;
+}
+
+.card > .card-actions .action:hover,
+.card > .card-actions .action:active {
+  color: var(--color-sage);
+}
+
 .action {
   font: inherit;
   font-size: var(--fs-s);
@@ -248,7 +278,7 @@ h2 {
   font: inherit;
   color: inherit;
   border: 1px solid var(--color-sage);
-  border-radius: 10px;
+  border-radius: 8px;
   padding: var(--sp-1) var(--sp-2);
   background: var(--color-card);
   resize: vertical;
@@ -301,7 +331,7 @@ h2 {
   border: none;
   background: none;
   color: var(--color-ink);
-  border-radius: 9px;
+  border-radius: 8px;
   padding: 6px 0;
   cursor: pointer;
 }
@@ -316,7 +346,7 @@ h2 {
   font: inherit;
   color: inherit;
   border: 1px solid var(--color-line);
-  border-radius: 10px;
+  border-radius: 8px;
   padding: var(--sp-1) var(--sp-2);
   background: var(--color-card);
   margin-bottom: var(--sp-2);

@@ -1,6 +1,6 @@
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { Fragment, useEffect, useState, useSyncExternalStore } from 'react'
 import { EMOTION_EXAMPLES, EMOTION_GROUPS, parseEmotions } from './emotionWords'
-import { formatDateTime } from './formatDate'
+import { formatDayHeading, formatTime, formatWhen } from './formatDate'
 import {
   appendToThought,
   createThought,
@@ -93,7 +93,7 @@ function ThoughtCard({ thought, box, onOpenBox, onCloseBox, onRevise, onAppend }
   return (
     <li className="card">
       <div className="card-meta">
-        <time dateTime={thought.createdAt}>{formatDateTime(thought.createdAt)}</time>
+        <time dateTime={thought.createdAt}>{formatTime(thought.createdAt)}</time>
         {thought.emotions.length > 0 && (
           <span className="emotions">
             {thought.emotions.map((word) => (
@@ -109,7 +109,7 @@ function ThoughtCard({ thought, box, onOpenBox, onCloseBox, onRevise, onAppend }
         {versions.map((text, i) => (
           <div key={i} className="version">
             <p className={i < last ? 'struck' : undefined}>{text}</p>
-            {i > 0 && <span className="edited-at">{formatDateTime(thought.revisions[i - 1].at)}에 고쳤어요</span>}
+            {i > 0 && <span className="edited-at">{formatWhen(thought.revisions[i - 1].at, thought.createdAt)}에 고쳤어요</span>}
           </div>
         ))}
       </div>
@@ -118,7 +118,7 @@ function ThoughtCard({ thought, box, onOpenBox, onCloseBox, onRevise, onAppend }
         <ul className="appended">
           {thought.appended.map((a, i) => (
             <li key={i}>
-              <time dateTime={a.createdAt}>{formatDateTime(a.createdAt)}에 덧붙였어요</time>
+              <time dateTime={a.createdAt}>{formatWhen(a.createdAt, thought.createdAt)}에 덧붙였어요</time>
               <p>{a.text}</p>
             </li>
           ))}
@@ -421,16 +421,22 @@ export default function App({ userId, userName, onSignOut }: AppProps) {
           <p className="empty">{emptyText}</p>
         ) : (
           <ul className="list">
-            {shown.map((t) => (
-              <ThoughtCard
-                key={t.id}
-                thought={t}
-                box={openBox?.id === t.id ? openBox.kind : null}
-                onOpenBox={(kind) => setOpenBox({ id: t.id, kind })}
-                onCloseBox={() => setOpenBox(null)}
-                onRevise={(newText) => handleRevise(t.id, newText)}
-                onAppend={(newText) => handleAppend(t.id, newText)}
-              />
+            {shown.map((t, i) => (
+              <Fragment key={t.id}>
+                {(i === 0 || dayKey(t.createdAt) !== dayKey(shown[i - 1].createdAt)) && (
+                  <li className="day-head">
+                    <h3>{formatDayHeading(t.createdAt)}</h3>
+                  </li>
+                )}
+                <ThoughtCard
+                  thought={t}
+                  box={openBox?.id === t.id ? openBox.kind : null}
+                  onOpenBox={(kind) => setOpenBox({ id: t.id, kind })}
+                  onCloseBox={() => setOpenBox(null)}
+                  onRevise={(newText) => handleRevise(t.id, newText)}
+                  onAppend={(newText) => handleAppend(t.id, newText)}
+                />
+              </Fragment>
             ))}
           </ul>
         )}

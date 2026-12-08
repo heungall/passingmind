@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Passing mind 다듬기 예시</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #f6f5f2;
+    --card: #ffffff;
+    --line: #dcd8ce;
+    --ink: #2b2a28;
+    --sage: #567558;
+
+    --fs-s: 12px; --fs-m: 14px; --fs-l: 16px; --fs-xl: 22px;
+    --sp-1: 8px; --sp-2: 16px; --sp-3: 32px;
+    --r-sheet: 16px; /* 종이, 카드 */
+    --r-field: 8px;  /* 입력 칸, 버튼 */
+    --r-pill: 999px; /* 칩, 태그 */
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: 'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+    font-size: var(--fs-l); line-height: 1.7; word-break: keep-all; overflow-wrap: break-word;
+  }
+  .app { max-width: 520px; margin: 0 auto; padding: var(--sp-3) var(--sp-2); }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 1px solid var(--sage); }
+
+  header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--sp-2); }
+  h1 { font-size: var(--fs-xl); line-height: 1.3; margin: 0; }
+  .sign-out { font-size: var(--fs-s); border: 0; background: none; padding: 0; }
+
+  /* 입력 카드 */
+  .composer { background: var(--card); border-radius: var(--r-sheet); padding: var(--sp-2); margin-bottom: var(--sp-3); }
+  .field { width: 100%; font: inherit; font-size: var(--fs-l); color: var(--ink); background: var(--card);
+           border: 1px solid var(--line); border-radius: var(--r-field); padding: var(--sp-1) var(--sp-2); display: block; }
+  textarea.field { min-height: 80px; resize: vertical; }
+  .field + .field { margin-top: var(--sp-1); }
+  .field::placeholder { color: var(--ink); opacity: 1; }
+  .hint { font-size: var(--fs-s); margin: var(--sp-1) 0; line-height: 1.5; }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin-bottom: var(--sp-1); }
+  .chip { font-size: var(--fs-s); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 4px 12px; }
+  .chip[aria-pressed="true"] { border-color: var(--sage); color: var(--sage); }
+  .more { font-size: var(--fs-s); border: 0; background: none; padding: 0; }
+  .submit { width: 100%; font-size: var(--fs-l); font-weight: 700; color: var(--paper); background: var(--sage);
+            border: 0; border-radius: var(--r-field); padding: 10px; margin-top: var(--sp-1); }
+  /* 안내 문구는 글이 비었을 때 남기기를 눌렀을 때만 */
+  .composer-note { font-size: var(--fs-s); text-align: center; margin: var(--sp-1) 0 0; display: none; }
+  .composer.empty-try .composer-note { display: block; }
+
+  h2 { font-size: var(--fs-l); font-weight: 700; margin: 0 0 var(--sp-1); }
+
+  /* 탭 */
+  .tabs { display: flex; gap: 4px; background: var(--card); border-radius: 12px; padding: 4px; margin-bottom: var(--sp-1); }
+  .tab { flex: 1; font-size: var(--fs-m); border: 0; background: none; border-radius: var(--r-field); padding: 6px 0; }
+  .tab[aria-selected="true"] { background: var(--sage); color: var(--paper); }
+
+  /* 지나간 생각: 한 장의 종이 */
+  .sheet { background: var(--card); border-radius: var(--r-sheet); padding: 0 var(--sp-2); }
+  .day { font-size: var(--fs-s); font-weight: 700; padding: var(--sp-2) 0 var(--sp-1); margin: 0; }
+  .entry { padding: var(--sp-1) 0 var(--sp-2); border-top: 1px solid var(--line); }
+  .day + .entry { border-top: 0; }
+  .meta { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-1); font-size: var(--fs-s); }
+  .tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-1); }
+  .tag { font-size: var(--fs-s); background: var(--line); border-radius: var(--r-pill); padding: 0 var(--sp-1); }
+  .text { margin: 4px 0 0; white-space: pre-wrap; }
+  .struck { text-decoration: line-through; }
+  .edited { font-size: var(--fs-s); margin: 0; }
+  .appended { margin: var(--sp-1) 0 0; padding: 0 0 0 var(--sp-1); border-left: 2px solid var(--line); list-style: none; }
+  .appended time { font-size: var(--fs-s); display: block; }
+  .appended p { margin: 0; }
+  /* 버튼은 글자만, 누르는 곳이라 눌림은 세이지 */
+  .acts { display: flex; justify-content: flex-end; gap: var(--sp-2); margin-top: var(--sp-1); }
+  .act { font-size: var(--fs-s); border: 0; background: none; padding: 4px 0; }
+  .act:hover, .act:active { color: var(--sage); }
+  .caption { font-size: var(--fs-s); margin: var(--sp-2) 0 0; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header>
+    <h1>Passing mind</h1>
+    <button class="sign-out">로그아웃할래요</button>
+  </header>
+
+  <form class="composer" id="composer" onsubmit="return false">
+    <textarea class="field" placeholder="장지현님, 지금 무슨 생각 하고 있어요?" id="t"></textarea>
+    <input class="field" placeholder="지금 기분은 어때요? 안 적어도 괜찮아요." />
+    <p class="hint">여러 개 골라도 돼요. 직접 쓸 때는 쉼표(,)로 나눠 주세요.</p>
+    <div class="chips">
+      <button type="button" class="chip" aria-pressed="false">기쁘다</button>
+      <button type="button" class="chip" aria-pressed="true">재미있다</button>
+      <button type="button" class="chip" aria-pressed="false">고맙다</button>
+      <button type="button" class="chip" aria-pressed="false">편안하다</button>
+      <button type="button" class="chip" aria-pressed="false">미안하다</button>
+      <button type="button" class="chip" aria-pressed="false">무섭다</button>
+      <button type="button" class="chip" aria-pressed="false">슬프다</button>
+      <button type="button" class="chip" aria-pressed="false">아쉽다</button>
+    </div>
+    <button type="button" class="more">감정 단어 더 볼래요</button>
+    <button type="button" class="submit" onclick="tryPost()">남기기</button>
+    <p class="composer-note">생각을 먼저 적어 주세요. 한 줄이어도 괜찮아요.</p>
+  </form>
+
+  <h2>지나간 생각이에요</h2>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true">전체</button>
+    <button class="tab" role="tab" aria-selected="false">날짜</button>
+    <button class="tab" role="tab" aria-selected="false">단어</button>
+    <button class="tab" role="tab" aria-selected="false">감정</button>
+  </div>
+
+  <section class="sheet">
+    <h3 class="day">12월 8일 화요일</h3>
+
+    <article class="entry">
+      <div class="meta"><time>오후 1:07</time><span class="tags"><span class="tag">아쉽다</span></span></div>
+      <p class="text">하기 싫으면 그냥 하지 말자. 뭐 어때. 몰라 내일 가서 해.</p>
+      <div class="acts"><button class="act">복사하기</button><button class="act">고치기</button><button class="act">덧붙이기</button></div>
+    </article>
+
+    <article class="entry">
+      <div class="meta"><time>오후 12:37</time><span class="tags"><span class="tag">무섭다</span><span class="tag">싫다</span><span class="tag">초조하다</span><span class="tag">서럽다</span></span></div>
+      <p class="text">한번 쓰면 지워지지 않는 생각이라니. 그렇긴 하지.. 잘 될지는 모르겠다. 확인해봐야겠다. 팀장님이 체크하라시고, 윤주님이 오케이 했는데. 그래도 걱정이 되긴한다.</p>
+      <ul class="appended">
+        <li><time>오후 12:52</time><p>다행히 크게 문제는 없었다.</p></li>
+      </ul>
+      <div class="acts"><button class="act">복사하기</button><button class="act">고치기</button><button class="act">덧붙이기</button></div>
+    </article>
+
+    <h3 class="day" style="border-top:1px solid var(--line)">12월 7일 월요일</h3>
+
+    <article class="entry">
+      <div class="meta"><time>오후 9:14</time><span class="tags"><span class="tag">편안하다</span></span></div>
+      <p class="text"><span class="struck">저녁은 대충 먹었다.</span></p>
+      <p class="edited">오후 9:20에 고쳤어요</p>
+      <p class="text">저녁은 천천히 먹었다. 국물이 따뜻했다.</p>
+      <div class="acts"><button class="act">복사하기</button><button class="act">고치기</button><button class="act">덧붙이기</button></div>
+    </article>
+  </section>
+
+</div>
+<script>
+  function tryPost() {
+    const c = document.getElementById('composer');
+    if (!document.getElementById('t').value.trim()) c.classList.add('empty-try');
+  }
+  document.getElementById('t').addEventListener('input', e => {
+    if (e.target.value.trim()) document.getElementById('composer').classList.remove('empty-try');
+  });
+  document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+  }));
+  document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', 'false'));
+    b.setAttribute('aria-selected', 'true');
+  }));
+</script>
+</body>
+</html>
