@@ -20,6 +20,7 @@ export const sampleThoughts: Thought[] = [
   {
     id: 'sample-2',
     text: '요즘 퇴근하고 나면 아무것도 하기 싫다. 운동을 다시 시작해야 할 것 같은데 자꾸 미루게 된다.',
+    emotions: [],
     createdAt: daysAgo(1, 22, 14),
     revisions: [
       {
@@ -28,21 +29,19 @@ export const sampleThoughts: Thought[] = [
       },
     ],
     appended: [],
-    canceled: false,
   },
   {
     id: 'sample-1',
     text: '지하철에서 우연히 들은 노래가 계속 머릿속에 맴돈다.',
-    emotion: '설레다',
+    emotions: ['설레다'],
     createdAt: minutesAgo(25),
     revisions: [],
     appended: [],
-    canceled: false,
   },
   {
     id: 'sample-3',
     text: '이직을 할지 말지 계속 고민 중이다. 지금 회사가 나쁜 건 아닌데, 배우는 게 없는 느낌.',
-    emotion: '답답하다',
+    emotions: ['답답하다', '불안하다'],
     createdAt: daysAgo(4, 13, 27),
     revisions: [],
     appended: [
@@ -51,6 +50,5 @@ export const sampleThoughts: Thought[] = [
         createdAt: daysAgo(2, 20, 5),
       },
     ],
-    canceled: false,
   },
 ]
