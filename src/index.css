@@ -1,11 +1,4 @@
 :root {
-  /* 색은 네 가지만 쓴다: 흰색, 거의 검정, 회색 한 계열, 강조색 하나. 새 색은 따로 정할 때까지 늘리지 않는다. */
-  --card: #ffffff; /* 흰색 (페이지 바탕과 카드 모두) */
-  --text: #2a2d28; /* 거의 검정 */
-  --line: #e2e5dc; /* 회색 계열: 선, 연한 바탕 */
-  --muted: #7b8077; /* 회색 계열: 보조 글씨 */
-  --accent: #5e7d62; /* 강조색 (흰 바탕 위 글씨, 흰 글씨의 바탕 모두 대비 4.58) */
-
   /* 글자 크기는 네 단계만 쓴다 */
   --fs-s: 12px; /* 날짜, 안내, 태그 같은 작은 글씨 */
   --fs-m: 14px; /* 버튼, 탭, 칩 */
@@ -20,8 +13,8 @@
 
   font-family: 'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
   font-size: var(--fs-l);
-  color: var(--text);
-  background: var(--card);
+  color: var(--color-ink);
+  background: var(--color-paper);
   line-height: 1.7;
   word-break: keep-all;
   overflow-wrap: break-word;
@@ -49,15 +42,15 @@ body {
 
 h2 {
   font-size: var(--fs-l);
-  color: var(--muted);
+  color: var(--color-ink);
   font-weight: 700;
   margin: var(--sp-3) 0 var(--sp-1);
 }
 
 /* 생각 쓰기 */
 .composer {
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--color-card);
+  border: 1px solid var(--color-card);
   border-radius: 16px;
   padding: var(--sp-2);
   display: flex;
@@ -70,10 +63,10 @@ h2 {
   width: 100%;
   font: inherit;
   color: inherit;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-line);
   border-radius: 10px;
   padding: var(--sp-1) var(--sp-2);
-  background: var(--card);
+  background: var(--color-card);
   resize: vertical;
 }
 
@@ -84,8 +77,8 @@ h2 {
 
 .composer textarea:focus,
 .composer input:focus {
-  outline: 1px solid var(--accent);
-  border-color: var(--accent);
+  outline: 1px solid var(--color-sage);
+  border-color: var(--color-sage);
 }
 
 .chips {
@@ -99,31 +92,31 @@ h2 {
 .chip {
   font: inherit;
   font-size: var(--fs-s);
-  border: 1px solid var(--line);
-  background: #fff;
-  color: var(--text);
+  border: 1px solid var(--color-line);
+  background: var(--color-card);
+  color: var(--color-ink);
   border-radius: 999px;
   padding: 4px 12px;
   cursor: pointer;
 }
 
 .chip.selected {
-  background: var(--card);
-  border-color: var(--accent);
-  color: var(--accent);
+  background: var(--color-card);
+  border-color: var(--color-sage);
+  color: var(--color-sage);
 }
 
 .hint {
   margin: 0;
   font-size: var(--fs-s);
-  color: var(--muted);
+  color: var(--color-ink);
 }
 
 .emotion-group h3 {
   margin: var(--sp-1) 0;
   font-size: var(--fs-s);
   font-weight: 700;
-  color: var(--muted);
+  color: var(--color-ink);
 }
 
 .more {
@@ -132,7 +125,7 @@ h2 {
   font-size: var(--fs-s);
   border: none;
   background: none;
-  color: var(--accent);
+  color: var(--color-sage);
   padding: 0;
   cursor: pointer;
 }
@@ -145,15 +138,15 @@ h2 {
   border-radius: 10px;
   margin-top: var(--sp-1);
   padding: 10px;
-  background: var(--accent);
-  color: #fff;
+  background: var(--color-sage);
+  color: var(--color-paper);
   cursor: pointer;
 }
 
 .notice {
   margin: 0;
   font-size: var(--fs-s);
-  color: var(--accent);
+  color: var(--color-sage);
   text-align: center;
 }
 
@@ -168,8 +161,8 @@ h2 {
 }
 
 .card {
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--color-card);
+  border: 1px solid var(--color-card);
   border-radius: 16px;
   padding: var(--sp-2);
 }
@@ -180,7 +173,7 @@ h2 {
   justify-content: space-between;
   gap: var(--sp-1);
   font-size: var(--fs-s);
-  color: var(--muted);
+  color: var(--color-ink);
 }
 
 .card-meta time {
@@ -195,8 +188,8 @@ h2 {
 }
 
 .emotion {
-  background: var(--line);
-  color: var(--text);
+  background: var(--color-line);
+  color: var(--color-ink);
   border-radius: 999px;
   padding: 0 var(--sp-1);
   font-size: var(--fs-s);
@@ -209,13 +202,13 @@ h2 {
 
 .struck {
   text-decoration: line-through;
-  color: var(--muted);
+  color: var(--color-ink);
 }
 
 .edited-at {
   display: block;
   font-size: var(--fs-s);
-  color: var(--muted);
+  color: var(--color-ink);
 }
 
 .card-actions {
@@ -228,18 +221,18 @@ h2 {
 .action {
   font: inherit;
   font-size: var(--fs-s);
-  border: 1px solid var(--line);
-  background: #fff;
-  color: var(--muted);
+  border: 1px solid var(--color-line);
+  background: var(--color-card);
+  color: var(--color-ink);
   border-radius: 8px;
   padding: 4px 12px;
   cursor: pointer;
 }
 
 .action.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--color-sage);
+  border-color: var(--color-sage);
+  color: var(--color-paper);
 }
 
 .edit-box {
@@ -254,10 +247,10 @@ h2 {
   width: 100%;
   font: inherit;
   color: inherit;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--color-sage);
   border-radius: 10px;
   padding: var(--sp-1) var(--sp-2);
-  background: var(--card);
+  background: var(--color-card);
   resize: vertical;
 }
 
@@ -269,7 +262,7 @@ h2 {
   list-style: none;
   margin: var(--sp-2) 0 0;
   padding: 0 0 0 var(--sp-1);
-  border-left: 2px solid var(--line);
+  border-left: 2px solid var(--color-line);
 }
 
 .appended li + li {
@@ -278,7 +271,7 @@ h2 {
 
 .appended time {
   font-size: var(--fs-s);
-  color: var(--muted);
+  color: var(--color-ink);
 }
 
 .appended p {
@@ -286,7 +279,7 @@ h2 {
 }
 
 .empty {
-  color: var(--muted);
+  color: var(--color-ink);
   text-align: center;
   padding: var(--sp-3) 0;
 }
@@ -295,7 +288,7 @@ h2 {
 .tabs {
   display: flex;
   gap: 4px;
-  background: var(--line);
+  background: var(--color-card);
   border-radius: 12px;
   padding: 4px;
   margin-bottom: var(--sp-1);
@@ -307,32 +300,31 @@ h2 {
   font-size: var(--fs-m);
   border: none;
   background: none;
-  color: var(--muted);
+  color: var(--color-ink);
   border-radius: 9px;
   padding: 6px 0;
   cursor: pointer;
 }
 
 .tab.selected {
-  background: var(--card);
-  color: var(--accent);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+  background: var(--color-sage);
+  color: var(--color-paper);
 }
 
 .search {
   width: 100%;
   font: inherit;
   color: inherit;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-line);
   border-radius: 10px;
   padding: var(--sp-1) var(--sp-2);
-  background: var(--card);
+  background: var(--color-card);
   margin-bottom: var(--sp-2);
 }
 
 .search:focus {
-  outline: 1px solid var(--accent);
-  border-color: var(--accent);
+  outline: 1px solid var(--color-sage);
+  border-color: var(--color-sage);
 }
 
 .find-emotions {
@@ -340,19 +332,19 @@ h2 {
 }
 
 .chip .count {
-  color: var(--muted);
+  color: var(--color-ink);
   font-size: var(--fs-s);
 }
 
 .summary {
   margin: 0 0 var(--sp-1);
   font-size: var(--fs-s);
-  color: var(--text);
+  color: var(--color-ink);
 }
 
 .calendar {
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--color-card);
+  border: 1px solid var(--color-card);
   border-radius: 16px;
   padding: var(--sp-2);
   margin-bottom: var(--sp-2);
@@ -371,7 +363,7 @@ h2 {
   line-height: 1;
   border: none;
   background: none;
-  color: var(--muted);
+  color: var(--color-ink);
   padding: 4px 12px;
   cursor: pointer;
 }
@@ -385,7 +377,7 @@ h2 {
 
 .weekday {
   font-size: var(--fs-s);
-  color: var(--muted);
+  color: var(--color-ink);
   padding-bottom: var(--sp-1);
 }
 
@@ -399,12 +391,12 @@ h2 {
   border: none;
   border-radius: 999px;
   background: none;
-  color: var(--text);
+  color: var(--color-ink);
   cursor: pointer;
 }
 
 .day.today {
-  color: var(--accent);
+  color: var(--color-sage);
   font-weight: 700;
 }
 
@@ -417,16 +409,16 @@ h2 {
   height: 4px;
   transform: translateX(-50%);
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--color-sage);
 }
 
 .day.selected {
-  background: var(--accent);
-  color: #fff;
+  background: var(--color-sage);
+  color: var(--color-paper);
 }
 
 .day.selected::after {
-  background: #fff;
+  background: var(--color-paper);
 }
 
 /* 로그인 · 계정 */
@@ -442,7 +434,7 @@ h2 {
   font-size: var(--fs-s);
   border: none;
   background: none;
-  color: var(--muted);
+  color: var(--color-ink);
   cursor: pointer;
   padding: var(--sp-1) 0;
 }
@@ -450,7 +442,7 @@ h2 {
 .sync-status {
   margin: 0 0 var(--sp-1);
   font-size: var(--fs-s);
-  color: var(--muted);
+  color: var(--color-ink);
 }
 
 .login {
@@ -462,5 +454,5 @@ h2 {
 
 .login-lead {
   margin: 0;
-  color: var(--muted);
+  color: var(--color-ink);
 }

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Passing mind 색 안 3가지 (5색)</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 16px; background: #d9d9d9; font-family: 'Gowun Dodum', 'Malgun Gothic', sans-serif; color: #222; }
+  h1 { font-size: 16px; margin: 0 0 4px; }
+  .lead { font-size: 13px; color: #444; margin: 0 0 24px; }
+  .row { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+  .col { width: 380px; }
+  .label { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .desc { font-size: 12px; color: #444; margin-bottom: 8px; line-height: 1.5; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 11px; margin-bottom: 8px; color: #333; }
+  .sw { display: inline-flex; align-items: center; gap: 4px; }
+  .sw i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(0,0,0,.25); display: inline-block; }
+
+  /* 화면 샘플: 변수 이름은 역할이다 */
+  .screen { background: var(--bg); color: var(--ink); padding: 16px; font-size: 16px; line-height: 1.7; word-break: keep-all; }
+  .screen h1 { font-size: 22px; margin: 0 0 16px; line-height: 1.3; }
+  .box { background: var(--face); border: 1px solid var(--face-line); border-radius: 16px; padding: 16px; margin-bottom: 32px; }
+  .field { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--field); border: 1px solid var(--field-line); border-radius: 10px; padding: 8px 16px; display: block; }
+  .field + .field { margin-top: 8px; }
+  .sub { font-size: 12px; color: var(--sub); margin: 8px 0; line-height: 1.5; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .chip { font: inherit; font-size: 12px; color: var(--ink); background: var(--soft); border: 1px solid var(--soft-line); border-radius: 999px; padding: 4px 12px; }
+  .chip.on { background: var(--face); border-color: var(--sage); color: var(--sage); }
+  .submit { width: 100%; font: inherit; font-size: 16px; font-weight: 700; color: var(--on-sage); background: var(--sage); border: 0; border-radius: 10px; padding: 10px; margin-top: 8px; }
+  h2 { font-size: 16px; font-weight: 700; margin: 0 0 8px; color: var(--ink); }
+  .tabs { display: flex; gap: 4px; background: var(--track); border-radius: 12px; padding: 4px; margin-bottom: 8px; }
+  .tab { flex: 1; text-align: center; font-size: 14px; color: var(--sub); padding: 6px 0; border-radius: 9px; }
+  .tab.on { background: var(--sage); color: var(--on-sage); }
+  .meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--sub); }
+  .tag { font-size: 12px; color: var(--ink); background: var(--tag); border-radius: 999px; padding: 0 8px; }
+  .body { margin: 4px 0 8px; }
+  .acts { display: flex; justify-content: flex-end; gap: 8px; }
+  .act { font-size: 12px; color: var(--sub); background: var(--soft); border: 1px solid var(--soft-line); border-radius: 8px; padding: 4px 12px; }
+
+  /* 안 A: 면으로만 (선 없음) */
+  .A { --bg:#ffffff; --face:#f6f5f2; --face-line:#f6f5f2; --field:#ffffff; --field-line:#ffffff; --soft:#ffffff; --soft-line:#ffffff; --track:#f6f5f2; --tag:#ffffff; --ink:#2b2a28; --sub:#6f6c66; --sage:#567558; --on-sage:#ffffff; }
+  /* 안 B: 흰 바탕 + 옅은 선 */
+  .B { --bg:#ffffff; --face:#ffffff; --face-line:#dcd8ce; --field:#ffffff; --field-line:#dcd8ce; --soft:#ffffff; --soft-line:#dcd8ce; --track:#dcd8ce; --tag:#dcd8ce; --ink:#2b2a28; --sub:#6f6c66; --sage:#567558; --on-sage:#ffffff; }
+  /* 안 C: 종이 바탕 + 흰 카드 + 옅은 선, 보조 글자는 먹 */
+  .C { --bg:#f6f5f2; --face:#ffffff; --face-line:#ffffff; --field:#ffffff; --field-line:#dcd8ce; --soft:#ffffff; --soft-line:#dcd8ce; --track:#ffffff; --tag:#dcd8ce; --ink:#2b2a28; --sub:#2b2a28; --sage:#567558; --on-sage:#f6f5f2; }
+</style>
+</head>
+<body>
+<h1>Passing mind 색 안 3가지 (모두 5색)</h1>
+<p class="lead">입력 칸은 모두 밝은 쪽이에요. 글꼴, 크기, 간격, 배치는 지금 앱과 같아요.</p>
+<div class="row">
+
+<!-- ===================== 안 A ===================== -->
+<div class="col">
+  <div class="label">안 A. 면으로만 (선 없음)</div>
+  <div class="desc">흰 바탕 위에 회백색 면 카드가 놓이고, 입력 칸은 그 안에서 흰색으로 떠요. 테두리가 없어서 가장 조용해요.</div>
+  <div class="swatches">
+    <span class="sw"><i style="background:#ffffff"></i>흰색 #ffffff 바탕·입력 칸</span>
+    <span class="sw"><i style="background:#f6f5f2"></i>종이 #f6f5f2 카드 면</span>
+    <span class="sw"><i style="background:#2b2a28"></i>먹 #2b2a28 글자</span>
+    <span class="sw"><i style="background:#6f6c66"></i>연필 #6f6c66 보조 글자</span>
+    <span class="sw"><i style="background:#567558"></i>세이지 #567558 누르는 것</span>
+  </div>
+  <div class="screen A">
+    <h1>Passing mind</h1>
+    <div class="box">
+      <div class="field" style="height:72px; color:#6f6c66">장지현님, 지금 무슨 생각 하고 있어요?</div>
+      <div class="field" style="color:#6f6c66; margin-top:8px">지금 기분은 어때요? 안 적어도 괜찮아요.</div>
+      <div class="sub">여러 개 골라도 돼요. 직접 쓸 때는 쉼표(,)로 나눠 주세요.</div>
+      <div class="chips"><span class="chip">기쁘다</span><span class="chip on">재미있다</span><span class="chip">고맙다</span><span class="chip">편안하다</span></div>
+      <button class="submit">남기기</button>
+    </div>
+    <h2>지나간 생각이에요</h2>
+    <div class="tabs"><span class="tab on">전체</span><span class="tab">날짜</span><span class="tab">단어</span><span class="tab">감정</span></div>
+    <div class="box" style="margin-bottom:0">
+      <div class="meta"><span>2026년 12월 8일 오후 1:07</span><span class="tag">아쉽다</span></div>
+      <div class="body">하기 싫으면 그냥 하지 말자. 뭐 어때. 몰라 내일 가서 해.</div>
+      <div class="acts"><span class="act">복사하기</span><span class="act">고치기</span><span class="act">덧붙이기</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 안 B ===================== -->
+<div class="col">
+  <div class="label">안 B. 흰 바탕 + 옅은 선</div>
+  <div class="desc">처음 화면처럼 흰 카드에 옅은 회색 선이에요. 입력 칸도 같은 옅은 선이라 진하지 않고 또렷해요. 태그와 탭 줄은 옅은 선색으로 채워요.</div>
+  <div class="swatches">
+    <span class="sw"><i style="background:#ffffff"></i>흰색 #ffffff 바탕·카드·입력 칸</span>
+    <span class="sw"><i style="background:#dcd8ce"></i>옅은 선 #dcd8ce 테두리·태그·탭 줄</span>
+    <span class="sw"><i style="background:#2b2a28"></i>먹 #2b2a28 글자</span>
+    <span class="sw"><i style="background:#6f6c66"></i>연필 #6f6c66 보조 글자</span>
+    <span class="sw"><i style="background:#567558"></i>세이지 #567558 누르는 것</span>
+  </div>
+  <div class="screen B">
+    <h1>Passing mind</h1>
+    <div class="box">
+      <div class="field" style="height:72px; color:#6f6c66">장지현님, 지금 무슨 생각 하고 있어요?</div>
+      <div class="field" style="color:#6f6c66; margin-top:8px">지금 기분은 어때요? 안 적어도 괜찮아요.</div>
+      <div class="sub">여러 개 골라도 돼요. 직접 쓸 때는 쉼표(,)로 나눠 주세요.</div>
+      <div class="chips"><span class="chip">기쁘다</span><span class="chip on">재미있다</span><span class="chip">고맙다</span><span class="chip">편안하다</span></div>
+      <button class="submit">남기기</button>
+    </div>
+    <h2>지나간 생각이에요</h2>
+    <div class="tabs"><span class="tab on">전체</span><span class="tab">날짜</span><span class="tab">단어</span><span class="tab">감정</span></div>
+    <div class="box" style="margin-bottom:0">
+      <div class="meta"><span>2026년 12월 8일 오후 1:07</span><span class="tag">아쉽다</span></div>
+      <div class="body">하기 싫으면 그냥 하지 말자. 뭐 어때. 몰라 내일 가서 해.</div>
+      <div class="acts"><span class="act">복사하기</span><span class="act">고치기</span><span class="act">덧붙이기</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 안 C ===================== -->
+<div class="col">
+  <div class="label">안 C. 종이 바탕 + 흰 카드 + 옅은 선</div>
+  <div class="desc">크림빛 종이 위에 흰 카드, 입력 칸과 칩만 옅은 선이에요. 연필색을 없애고 보조 글자는 먹색 12px로 크기만 작게 해서, 선색을 하나 더 쓰는 대신 5색을 지켜요.</div>
+  <div class="swatches">
+    <span class="sw"><i style="background:#f6f5f2"></i>종이 #f6f5f2 바탕</span>
+    <span class="sw"><i style="background:#ffffff"></i>흰색 #ffffff 카드·입력 칸</span>
+    <span class="sw"><i style="background:#dcd8ce"></i>옅은 선 #dcd8ce 입력·칩 테두리·태그</span>
+    <span class="sw"><i style="background:#2b2a28"></i>먹 #2b2a28 모든 글자</span>
+    <span class="sw"><i style="background:#567558"></i>세이지 #567558 누르는 것</span>
+  </div>
+  <div class="screen C">
+    <h1>Passing mind</h1>
+    <div class="box">
+      <div class="field" style="height:72px; color:#2b2a28; opacity:1">장지현님, 지금 무슨 생각 하고 있어요?</div>
+      <div class="field" style="color:#2b2a28; margin-top:8px">지금 기분은 어때요? 안 적어도 괜찮아요.</div>
+      <div class="sub">여러 개 골라도 돼요. 직접 쓸 때는 쉼표(,)로 나눠 주세요.</div>
+      <div class="chips"><span class="chip">기쁘다</span><span class="chip on">재미있다</span><span class="chip">고맙다</span><span class="chip">편안하다</span></div>
+      <button class="submit">남기기</button>
+    </div>
+    <h2>지나간 생각이에요</h2>
+    <div class="tabs"><span class="tab on">전체</span><span class="tab">날짜</span><span class="tab">단어</span><span class="tab">감정</span></div>
+    <div class="box" style="margin-bottom:0">
+      <div class="meta"><span>2026년 12월 8일 오후 1:07</span><span class="tag">아쉽다</span></div>
+      <div class="body">하기 싫으면 그냥 하지 말자. 뭐 어때. 몰라 내일 가서 해.</div>
+      <div class="acts"><span class="act">복사하기</span><span class="act">고치기</span><span class="act">덧붙이기</span></div>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
