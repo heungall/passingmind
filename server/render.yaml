@@ -1,0 +1,18 @@
+# Render 무료 서버 설정. Render에서 "New > Blueprint"로 이 저장소를 연결하면 이 설정으로 만들어진다.
+services:
+  - type: web
+    name: passingmind-words
+    runtime: python
+    plan: free
+    rootDir: server
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: FIREBASE_PROJECT_ID
+        value: passingmind-62c5f
+      # 앱 주소가 정해지면 쉼표로 이어서 적는다. (Firebase Hosting 주소를 배포한 뒤에 추가)
+      - key: ALLOWED_ORIGINS
+        value: http://localhost:5173

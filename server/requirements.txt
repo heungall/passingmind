@@ -1,0 +1,4 @@
+fastapi>=0.115
+uvicorn>=0.30
+kiwipiepy>=0.21
+pyjwt[crypto]>=2.9

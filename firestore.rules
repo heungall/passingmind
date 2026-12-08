@@ -1,0 +1,12 @@
+rules_version = '2';
+
+// Passing mind: 생각은 users/{계정 uid}/thoughts/{생각 id}에 저장한다.
+// 자기 생각만 보고, 쓰고, 고칠 수 있다. 생각 완전 삭제는 만들지 않으므로 지우기는 막는다.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/thoughts/{thoughtId} {
+      allow read, create, update: if request.auth != null && request.auth.uid == uid;
+      allow delete: if false;
+    }
+  }
+}

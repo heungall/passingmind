@@ -1,38 +1,85 @@
 import type { Thought } from './types'
 
-// 로그인 전이라 이 기기(브라우저) 안에만 저장한다. 계정 저장(todo 9번)은 이 파일을 바꿔서 붙인다.
-const STORAGE_KEY = 'passingmind.thoughts.v1'
+// 이 기기(브라우저)에 저장하는 곳. 계정마다 따로 둬서 한 기기를 여러 계정이 써도 섞이지 않는다.
+// 계정(Supabase)으로 올리는 일은 sync.ts가 한다.
+const cacheKey = (userId: string) => `passingmind.thoughts.${userId}`
+const pendingKey = (userId: string) => `passingmind.pending.${userId}`
+/** 로그인을 만들기 전에 쓰던 저장 칸. 첫 로그인 때 계정으로 옮기고 지운다. */
+const LEGACY_KEY = 'passingmind.thoughts.v1'
 
 /**
- * 예전 모양으로 남은 생각을 지금 모양으로 옮긴다.
+ * 저장된 값을 지금 모양의 Thought로 맞춘다. 모르는 값은 버리고 순서를 고정한다.
  * - 감정 하나(emotion) → 감정 목록(emotions)
  * - 생각 전체 취소(canceled)는 만들지 않기로 해서 값을 버린다.
  */
-function upgrade(item: Thought & { emotion?: string; canceled?: boolean }): Thought {
-  const { emotion, canceled: _dropped, ...rest } = item
-  return { ...rest, emotions: Array.isArray(rest.emotions) ? rest.emotions : emotion ? [emotion] : [] }
+export function normalize(item: Thought & { emotion?: string; canceled?: boolean }): Thought {
+  return {
+    id: item.id,
+    text: item.text,
+    emotions: Array.isArray(item.emotions) ? item.emotions : item.emotion ? [item.emotion] : [],
+    createdAt: item.createdAt,
+    revisions: Array.isArray(item.revisions) ? item.revisions : [],
+    appended: Array.isArray(item.appended) ? item.appended : [],
+  }
 }
 
-/** 저장된 생각을 읽는다. 없거나 깨져 있으면 빈 목록을 돌려준다. */
-export function loadThoughts(): Thought[] {
+function readList(key: string): Thought[] {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    const raw = localStorage.getItem(key)
     if (!raw) return []
     const parsed: unknown = JSON.parse(raw)
-    return Array.isArray(parsed) ? parsed.map(upgrade) : []
+    return Array.isArray(parsed) ? parsed.map(normalize) : []
   } catch {
     return []
   }
 }
 
-/** 생각 목록 전체를 저장한다. 저장하지 못하면 false를 돌려준다. */
-export function saveThoughts(thoughts: Thought[]): boolean {
+/** 이 기기에 저장된 이 계정의 생각. 없거나 깨져 있으면 빈 목록. */
+export function loadLocal(userId: string): Thought[] {
+  return readList(cacheKey(userId))
+}
+
+/** 이 계정의 생각 목록 전체를 이 기기에 저장한다. 저장하지 못하면 false. */
+export function saveLocal(userId: string, thoughts: Thought[]): boolean {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(thoughts))
+    localStorage.setItem(cacheKey(userId), JSON.stringify(thoughts))
     return true
   } catch {
     return false
   }
+}
+
+/** 아직 계정에 올리지 못한 생각 id들 */
+export function loadPending(userId: string): Set<string> {
+  try {
+    const parsed: unknown = JSON.parse(localStorage.getItem(pendingKey(userId)) ?? '[]')
+    return new Set(Array.isArray(parsed) ? parsed.filter((x) => typeof x === 'string') : [])
+  } catch {
+    return new Set()
+  }
+}
+
+export function savePending(userId: string, ids: Set<string>): void {
+  try {
+    localStorage.setItem(pendingKey(userId), JSON.stringify([...ids]))
+  } catch {
+    // 못 적어도 다음에 앱을 열 때 전체를 다시 맞춰 보므로 넘어간다.
+  }
+}
+
+/** 로그인 전에 이 기기에 남긴 생각. 없으면 빈 목록. */
+export function loadLegacy(): Thought[] {
+  return readList(LEGACY_KEY)
+}
+
+export function clearLegacy(): void {
+  localStorage.removeItem(LEGACY_KEY)
+}
+
+/** 로그아웃할 때 이 계정의 생각을 이 기기에서 지운다. 계정에는 그대로 남아 있다. */
+export function clearLocal(userId: string): void {
+  localStorage.removeItem(cacheKey(userId))
+  localStorage.removeItem(pendingKey(userId))
 }
 
 /** crypto.randomUUID는 https나 localhost에서만 있어서, 폰에서 http로 열 때를 위해 대신 만든다. */

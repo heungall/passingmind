@@ -1,22 +1,20 @@
-import { useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { EMOTION_EXAMPLES, EMOTION_GROUPS, parseEmotions } from './emotionWords'
 import { formatDateTime } from './formatDate'
 import {
   appendToThought,
   createThought,
   currentText,
-  loadThoughts,
   reviseThought,
-  saveThoughts,
   shareText,
+  clearLocal,
 } from './thoughtStore'
 import { copyText } from './copyText'
 import Calendar from './Calendar'
 import { containsWord, dayKey, emotionCounts, isOnDay } from './search'
+import { createThoughtStore } from './sync'
 import type { Thought } from './types'
 
-// 로그인이 아직 없어서 예시 이름을 쓴다.
-const USER_NAME = '민지'
 
 /** 지나간 생각을 찾는 방법 */
 type FindTab = 'all' | 'date' | 'word' | 'emotion'
@@ -170,20 +168,30 @@ function ThoughtCard({ thought, box, onOpenBox, onCloseBox, onRevise, onAppend }
   )
 }
 
-export default function App() {
+interface AppProps {
+  userId: string
+  /** "<이름>님"에 쓸 이름 (구글 계정 이름) */
+  userName: string
+  onSignOut: () => void
+}
+
+export default function App({ userId, userName, onSignOut }: AppProps) {
   const [text, setText] = useState('')
   const [emotion, setEmotion] = useState('')
   const [notice, setNotice] = useState('')
   const [showAllEmotions, setShowAllEmotions] = useState(false)
-  const [saved, setSaved] = useState<Thought[]>(loadThoughts)
+  // 이 기기에 먼저 저장하고 계정(Firebase)에는 뒤에서 올리는 저장소
+  const [store] = useState(() => createThoughtStore(userId))
+  const { thoughts: saved, unsynced } = useSyncExternalStore(store.subscribe, store.getSnapshot)
+  useEffect(() => store.start(), [store])
   const [openBox, setOpenBox] = useState<{ id: string; kind: BoxKind } | null>(null)
 
   /** 생각 하나를 바꿔서 저장한다. 저장하지 못하면 화면도 그대로 두고 false를 돌려준다. */
   function updateThought(id: string, change: (t: Thought) => Thought): boolean {
-    const next = saved.map((t) => (t.id === id ? change(t) : t))
-    if (!saveThoughts(next)) return false
-    setSaved(next)
-    return true
+    return store.update(
+      saved.map((t) => (t.id === id ? change(t) : t)),
+      [id],
+    )
   }
 
   function handleRevise(id: string, newText: string): string | null {
@@ -269,18 +277,29 @@ export default function App() {
     )
   }
 
+  const [signOutNotice, setSignOutNotice] = useState('')
+
+  function handleSignOut() {
+    // 계정에 올리지 못한 생각이 있으면 로그아웃하지 않는다. 이 기기 저장분을 지우면 사라지기 때문이다.
+    if (unsynced > 0) {
+      setSignOutNotice('계정에 아직 올리지 못한 생각이 있어요. 인터넷에 연결된 뒤에 로그아웃해 주세요.')
+      return
+    }
+    clearLocal(userId)
+    onSignOut()
+  }
+
   function handleSubmit() {
     if (text.trim() === '') {
       setNotice('생각을 먼저 적어 주세요. 한 줄이어도 괜찮아요.')
       return
     }
-    const next = [createThought(text, pickedEmotions), ...saved]
+    const thought = createThought(text, pickedEmotions)
     // 저장에 실패하면 쓴 내용을 지우지 않고 그대로 둔다.
-    if (!saveThoughts(next)) {
+    if (!store.update([thought, ...saved], [thought.id])) {
       setNotice('이 기기에 저장하지 못했어요. 잠시 뒤에 다시 남겨 주세요.')
       return
     }
-    setSaved(next)
     setText('')
     setEmotion('')
     setNotice('생각을 남겼어요.')
@@ -290,7 +309,20 @@ export default function App() {
     <main className="app">
       <header className="app-header">
         <h1>Passing mind</h1>
+        <button type="button" className="sign-out" onClick={handleSignOut}>
+          로그아웃할래요
+        </button>
       </header>
+      {unsynced > 0 && (
+        <p className="sync-status" role="status">
+          아직 계정에 올리지 못한 생각이 {unsynced}개 있어요. 인터넷이 연결되면 올릴게요.
+        </p>
+      )}
+      {signOutNotice && (
+        <p className="sync-status" role="status">
+          {signOutNotice}
+        </p>
+      )}
 
       <section className="composer" aria-label="생각 쓰기">
         <textarea
@@ -299,7 +331,7 @@ export default function App() {
             setText(e.target.value)
             setNotice('')
           }}
-          placeholder={`${USER_NAME}님, 지금 무슨 생각 하고 있어요?`}
+          placeholder={`${userName}님, 지금 무슨 생각 하고 있어요?`}
           rows={3}
         />
         <input
