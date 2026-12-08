@@ -11,6 +11,7 @@ import {
 } from './thoughtStore'
 import { copyText } from './copyText'
 import Calendar from './Calendar'
+import { AppendIcon, CopyIcon, EditIcon } from './icons'
 import { containsWord, dayKey, emotionCounts, isOnDay } from './search'
 import { createThoughtStore } from './sync'
 import type { Thought } from './types'
@@ -148,14 +149,14 @@ function ThoughtCard({ thought, box, onOpenBox, onCloseBox, onRevise, onAppend }
         </div>
       ) : (
         <div className="card-actions">
-          <button type="button" className="action" onClick={handleCopy}>
-            복사하기
+          <button type="button" className="action icon" aria-label="복사하기" title="복사하기" onClick={handleCopy}>
+            <CopyIcon />
           </button>
-          <button type="button" className="action" onClick={() => openBox('edit')}>
-            고치기
+          <button type="button" className="action icon" aria-label="고치기" title="고치기" onClick={() => openBox('edit')}>
+            <EditIcon />
           </button>
-          <button type="button" className="action" onClick={() => openBox('append')}>
-            덧붙이기
+          <button type="button" className="action icon" aria-label="덧붙이기" title="덧붙이기" onClick={() => openBox('append')}>
+            <AppendIcon />
           </button>
         </div>
       )}
