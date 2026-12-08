@@ -1,6 +1,12 @@
 import { currentText } from './thoughtStore'
 import type { Thought } from './types'
 
+/** 점으로 그릴 단어가 나온 생각 수의 최소치. 한 번만 나온 단어는 그리지 않는다. */
+export const MIN_COUNT = 2
+
+/** 선을 그을 두 단어가 함께 나온 생각 수의 최소치. 우연히 한 번 같이 나온 건 잇지 않는다. */
+export const MIN_LINK = 2
+
 /** 연결 화면에 그릴 단어(점) 수의 최대치. 휴대폰 화면에서 알아볼 수 있는 만큼만 그린다. */
 export const MAX_NODES = 40
 
@@ -125,7 +131,10 @@ export function stepGraph(graph: Graph, alpha: number, time: number) {
   })
 }
 
-/** 전체 기간의 단어 그래프: 단어가 점, 같은 생각에 함께 나온 단어끼리 선 */
+/**
+ * 전체 기간의 단어 그래프: 단어가 점, 같은 생각에 함께 나온 단어끼리 선.
+ * 두 번 이상 나온 단어만 점으로, 두 번 이상 함께 나온 단어끼리만 선으로 그린다.
+ */
 export function buildGraph(thoughts: Thought[], hidden: ReadonlySet<string> = new Set()): Graph {
   const counts = new Map<string, number>()
   const perThought: string[][] = []
@@ -139,6 +148,7 @@ export function buildGraph(thoughts: Thought[], hidden: ReadonlySet<string> = ne
   }
 
   const top = [...counts]
+    .filter(([, count]) => count >= MIN_COUNT)
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'))
     .slice(0, MAX_NODES)
   const index = new Map(top.map(([word], i) => [word, i]))
@@ -165,7 +175,7 @@ export function buildGraph(thoughts: Thought[], hidden: ReadonlySet<string> = ne
       }
     }
   }
-  const links = [...pairs.values()]
+  const links = [...pairs.values()].filter((l) => l.weight >= MIN_LINK)
   spread(nodes)
   return { nodes, links, pending }
 }

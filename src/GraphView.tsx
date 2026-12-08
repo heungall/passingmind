@@ -117,7 +117,7 @@ export default function GraphView({ thoughts, hidden, onHide, onShow }: GraphVie
   return (
     <section aria-label="연결">
       <h2>생각 속 단어들이 이렇게 이어졌어요.</h2>
-      <p className="summary">전체 기간의 생각이에요. 점이 클수록 자주 나온 단어예요. 점을 누르면 그 단어가 든 생각을 볼 수 있고, 끌어서 옮길 수도 있어요.</p>
+      <p className="summary">전체 기간의 생각이에요. 두 번 이상 나온 단어만 보여요. 점이 클수록 자주 나온 단어예요. 점을 누르면 그 단어가 든 생각을 볼 수 있고, 끌어서 옮길 수도 있어요.</p>
 
       {graph.nodes.length === 0 ? (
         <p className="empty">
@@ -125,7 +125,7 @@ export default function GraphView({ thoughts, hidden, onHide, onShow }: GraphVie
             ? '단어를 아직 뽑는 중이에요. 잠시 뒤에 다시 와 주세요.'
             : hidden.length > 0
               ? '보여 줄 단어가 없어요. 뺀 단어를 다시 보이게 할 수도 있어요.'
-              : '아직 이어 볼 단어가 없어요. 생각을 몇 개 남겨 볼까요?'}
+              : '아직 두 번 이상 나온 단어가 없어요. 생각이 쌓이면 이어진 모습이 보여요.'}
         </p>
       ) : (
         <div className="graph">
