@@ -1,15 +1,14 @@
 :root {
-  /* 색은 네 가지만 쓴다: 흰색, 거의 검정, 회색 한 계열, 강조색 하나 */
-  --card: #ffffff; /* 흰색 */
+  /* 색은 네 가지만 쓴다: 흰색, 거의 검정, 회색 한 계열, 강조색 하나. 새 색은 따로 정할 때까지 늘리지 않는다. */
+  --card: #ffffff; /* 흰색 (페이지 바탕과 카드 모두) */
   --text: #2a2d28; /* 거의 검정 */
-  --bg: #f4f5f0; /* 회색 계열: 바탕 */
   --line: #e2e5dc; /* 회색 계열: 선, 연한 바탕 */
   --muted: #7b8077; /* 회색 계열: 보조 글씨 */
   --accent: #5e7d62; /* 강조색 (흰 바탕 위 글씨, 흰 글씨의 바탕 모두 대비 4.58) */
 
   font-family: 'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
   color: var(--text);
-  background: var(--bg);
+  background: var(--card);
   line-height: 1.6;
 }
 
