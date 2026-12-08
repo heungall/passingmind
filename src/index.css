@@ -1,13 +1,11 @@
 :root {
-  /* 세이지 그린 톤 */
-  --bg: #f4f5f0;
-  --card: #ffffff;
-  --text: #2a2d28;
-  --muted: #7b8077;
-  --line: #e2e5dc;
-  --accent: #5e7d62; /* 버튼 바탕, 테두리 (흰 글씨 대비 4.58) */
-  --accent-ink: #4a6a4f; /* 초록 글씨 (어느 바탕에서도 대비 5 이상) */
-  --accent-soft: #e6eee3;
+  /* 색은 네 가지만 쓴다: 흰색, 거의 검정, 회색 한 계열, 강조색 하나 */
+  --card: #ffffff; /* 흰색 */
+  --text: #2a2d28; /* 거의 검정 */
+  --bg: #f4f5f0; /* 회색 계열: 바탕 */
+  --line: #e2e5dc; /* 회색 계열: 선, 연한 바탕 */
+  --muted: #7b8077; /* 회색 계열: 보조 글씨 */
+  --accent: #5e7d62; /* 강조색 (흰 바탕 위 글씨, 흰 글씨의 바탕 모두 대비 4.58) */
 
   font-family: 'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
   color: var(--text);
@@ -61,13 +59,13 @@ h2 {
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 10px 12px;
-  background: #fafbf8;
+  background: var(--card);
   resize: vertical;
 }
 
 .composer textarea:focus,
 .composer input:focus {
-  outline: 2px solid var(--accent-soft);
+  outline: 1px solid var(--accent);
   border-color: var(--accent);
 }
 
@@ -89,9 +87,9 @@ h2 {
 }
 
 .chip.selected {
-  background: var(--accent-soft);
+  background: var(--card);
   border-color: var(--accent);
-  color: var(--accent-ink);
+  color: var(--accent);
 }
 
 .hint {
@@ -113,7 +111,7 @@ h2 {
   font-size: 13px;
   border: none;
   background: none;
-  color: var(--accent-ink);
+  color: var(--accent);
   padding: 0;
   cursor: pointer;
 }
@@ -132,7 +130,7 @@ h2 {
 .notice {
   margin: 0;
   font-size: 13px;
-  color: var(--accent-ink);
+  color: var(--accent);
   text-align: center;
 }
 
@@ -174,8 +172,8 @@ h2 {
 }
 
 .emotion {
-  background: var(--accent-soft);
-  color: var(--accent-ink);
+  background: var(--line);
+  color: var(--text);
   border-radius: 999px;
   padding: 1px 10px;
   font-size: 12px;
@@ -232,14 +230,13 @@ h2 {
   border: 1px solid var(--accent);
   border-radius: 10px;
   padding: 10px 12px;
-  background: #fafbf8;
+  background: var(--card);
   resize: vertical;
 }
 
 .card-notice {
   margin-top: 8px;
 }
-
 
 .appended {
   list-style: none;
@@ -287,7 +284,7 @@ h2 {
 
 .tab.selected {
   background: var(--card);
-  color: var(--accent-ink);
+  color: var(--accent);
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
 }
 
@@ -303,7 +300,7 @@ h2 {
 }
 
 .search:focus {
-  outline: 2px solid var(--accent-soft);
+  outline: 1px solid var(--accent);
   border-color: var(--accent);
 }
 
@@ -319,7 +316,7 @@ h2 {
 .summary {
   margin: 0 0 10px;
   font-size: 13px;
-  color: var(--accent-ink);
+  color: var(--text);
 }
 
 .calendar {
@@ -374,7 +371,7 @@ h2 {
 }
 
 .day.today {
-  color: var(--accent-ink);
+  color: var(--accent);
   font-weight: 700;
 }
 
