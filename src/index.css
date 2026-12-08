@@ -92,14 +92,16 @@ h2 {
   gap: var(--sp-1);
 }
 
+/* 감정 버튼, 카드 버튼, 남기기 버튼, 탭 줄, 달력 화살표의 글자 크기와 안쪽 여백은 예전 크기를 그대로 둔다.
+   (글자 크기·간격 기준 밖 값: 20px, 4px, 6px, 12px, 10px) */
 .chip {
   font: inherit;
-  font-size: var(--fs-m);
+  font-size: var(--fs-s);
   border: 1px solid var(--line);
   background: #fff;
   color: var(--text);
   border-radius: 999px;
-  padding: var(--sp-1) var(--sp-2);
+  padding: 4px 12px;
   cursor: pointer;
 }
 
@@ -125,7 +127,7 @@ h2 {
 .more {
   align-self: flex-start;
   font: inherit;
-  font-size: var(--fs-m);
+  font-size: var(--fs-s);
   border: none;
   background: none;
   color: var(--accent);
@@ -140,7 +142,7 @@ h2 {
   border: none;
   border-radius: 10px;
   margin-top: var(--sp-1);
-  padding: var(--sp-2);
+  padding: 10px;
   background: var(--accent);
   color: #fff;
   cursor: pointer;
@@ -148,7 +150,7 @@ h2 {
 
 .notice {
   margin: 0;
-  font-size: var(--fs-m);
+  font-size: var(--fs-s);
   color: var(--accent);
   text-align: center;
 }
@@ -223,12 +225,12 @@ h2 {
 
 .action {
   font: inherit;
-  font-size: var(--fs-m);
+  font-size: var(--fs-s);
   border: 1px solid var(--line);
   background: #fff;
   color: var(--muted);
   border-radius: 8px;
-  padding: var(--sp-1) var(--sp-2);
+  padding: 4px 12px;
   cursor: pointer;
 }
 
@@ -290,10 +292,10 @@ h2 {
 /* 지나간 생각 찾기 */
 .tabs {
   display: flex;
-  gap: var(--sp-1);
+  gap: 4px;
   background: var(--line);
   border-radius: 12px;
-  padding: var(--sp-1);
+  padding: 4px;
   margin-bottom: var(--sp-1);
 }
 
@@ -305,7 +307,7 @@ h2 {
   background: none;
   color: var(--muted);
   border-radius: 9px;
-  padding: var(--sp-1) 0;
+  padding: 6px 0;
   cursor: pointer;
 }
 
@@ -342,7 +344,7 @@ h2 {
 
 .summary {
   margin: 0 0 var(--sp-1);
-  font-size: var(--fs-m);
+  font-size: var(--fs-s);
   color: var(--text);
 }
 
@@ -363,12 +365,12 @@ h2 {
 
 .month-nav {
   font: inherit;
-  font-size: var(--fs-xl);
+  font-size: 20px;
   line-height: 1;
   border: none;
   background: none;
   color: var(--muted);
-  padding: var(--sp-1) var(--sp-2);
+  padding: 4px 12px;
   cursor: pointer;
 }
 
