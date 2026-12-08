@@ -6,7 +6,20 @@
   --muted: #7b8077; /* 회색 계열: 보조 글씨 */
   --accent: #5e7d62; /* 강조색 (흰 바탕 위 글씨, 흰 글씨의 바탕 모두 대비 4.58) */
 
+  /* 글자 크기는 네 단계만 쓴다 */
+  --fs-s: 12px; /* 날짜, 안내, 태그 같은 작은 글씨 */
+  --fs-m: 14px; /* 버튼, 탭, 칩 */
+  --fs-l: 16px; /* 본문, 입력, 목록 제목 */
+  --fs-xl: 22px; /* 앱 제목 */
+
+  /* 간격은 세 단계만 쓴다. 한 묶음 안은 8, 묶음 사이는 16, 큰 구역 사이는 32.
+     제목은 위쪽 간격을 아래쪽(8)보다 넓게 둔다. */
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 32px;
+
   font-family: 'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  font-size: var(--fs-l);
   color: var(--text);
   background: var(--card);
   line-height: 1.6;
@@ -23,20 +36,20 @@ body {
 .app {
   max-width: 480px;
   margin: 0 auto;
-  padding: 20px 16px 48px;
+  padding: var(--sp-2) var(--sp-2) var(--sp-3);
 }
 
 .app-header h1 {
-  margin: 4px 0 16px;
-  font-size: 22px;
+  margin: var(--sp-2) 0 var(--sp-1);
+  font-size: var(--fs-xl);
   letter-spacing: -0.3px;
 }
 
 h2 {
-  font-size: 15px;
+  font-size: var(--fs-l);
   color: var(--muted);
   font-weight: 600;
-  margin: 28px 0 12px;
+  margin: var(--sp-3) 0 var(--sp-1);
 }
 
 /* 생각 쓰기 */
@@ -44,10 +57,10 @@ h2 {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 16px;
-  padding: 14px;
+  padding: var(--sp-2);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--sp-1);
 }
 
 .composer textarea,
@@ -57,9 +70,14 @@ h2 {
   color: inherit;
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 10px 12px;
+  padding: var(--sp-1) var(--sp-2);
   background: var(--card);
   resize: vertical;
+}
+
+/* 글 쓰는 칸과 감정 칸은 다른 묶음이라 사이를 넓힌다 (8 + 8) */
+.composer input {
+  margin-top: var(--sp-1);
 }
 
 .composer textarea:focus,
@@ -71,17 +89,17 @@ h2 {
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--sp-1);
 }
 
 .chip {
   font: inherit;
-  font-size: 13px;
+  font-size: var(--fs-m);
   border: 1px solid var(--line);
   background: #fff;
   color: var(--text);
   border-radius: 999px;
-  padding: 4px 12px;
+  padding: var(--sp-1) var(--sp-2);
   cursor: pointer;
 }
 
@@ -92,14 +110,14 @@ h2 {
 }
 
 .hint {
-  margin: -4px 0 0;
-  font-size: 12px;
+  margin: 0;
+  font-size: var(--fs-s);
   color: var(--muted);
 }
 
 .emotion-group h3 {
-  margin: 4px 0 6px;
-  font-size: 12px;
+  margin: var(--sp-1) 0;
+  font-size: var(--fs-s);
   font-weight: 600;
   color: var(--muted);
 }
@@ -107,7 +125,7 @@ h2 {
 .more {
   align-self: flex-start;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--fs-m);
   border: none;
   background: none;
   color: var(--accent);
@@ -115,12 +133,14 @@ h2 {
   cursor: pointer;
 }
 
+/* 남기기 버튼은 감정 칸 묶음과 사이를 넓힌다 (8 + 8) */
 .submit {
   font: inherit;
   font-weight: 600;
   border: none;
   border-radius: 10px;
-  padding: 10px;
+  margin-top: var(--sp-1);
+  padding: var(--sp-2);
   background: var(--accent);
   color: #fff;
   cursor: pointer;
@@ -128,7 +148,7 @@ h2 {
 
 .notice {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--fs-m);
   color: var(--accent);
   text-align: center;
 }
@@ -140,22 +160,22 @@ h2 {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--sp-2);
 }
 
 .card {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 16px;
-  padding: 14px 16px;
+  padding: var(--sp-2);
 }
 
 .card-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--sp-1);
+  font-size: var(--fs-s);
   color: var(--muted);
 }
 
@@ -167,19 +187,19 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 4px;
+  gap: var(--sp-1);
 }
 
 .emotion {
   background: var(--line);
   color: var(--text);
   border-radius: 999px;
-  padding: 1px 10px;
-  font-size: 12px;
+  padding: 0 var(--sp-1);
+  font-size: var(--fs-s);
 }
 
 .card-body p {
-  margin: 8px 0 0;
+  margin: var(--sp-1) 0 0;
   white-space: pre-wrap;
 }
 
@@ -190,25 +210,25 @@ h2 {
 
 .edited-at {
   display: block;
-  font-size: 12px;
+  font-size: var(--fs-s);
   color: var(--muted);
 }
 
 .card-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 6px;
-  margin-top: 10px;
+  gap: var(--sp-1);
+  margin-top: var(--sp-2);
 }
 
 .action {
   font: inherit;
-  font-size: 13px;
+  font-size: var(--fs-m);
   border: 1px solid var(--line);
   background: #fff;
   color: var(--muted);
   border-radius: 8px;
-  padding: 4px 12px;
+  padding: var(--sp-1) var(--sp-2);
   cursor: pointer;
 }
 
@@ -219,7 +239,11 @@ h2 {
 }
 
 .edit-box {
-  margin-top: 10px;
+  margin-top: var(--sp-2);
+}
+
+.edit-box .card-actions {
+  margin-top: var(--sp-1);
 }
 
 .edit-box textarea {
@@ -228,56 +252,60 @@ h2 {
   color: inherit;
   border: 1px solid var(--accent);
   border-radius: 10px;
-  padding: 10px 12px;
+  padding: var(--sp-1) var(--sp-2);
   background: var(--card);
   resize: vertical;
 }
 
 .card-notice {
-  margin-top: 8px;
+  margin-top: var(--sp-1);
 }
 
 .appended {
   list-style: none;
-  margin: 12px 0 0;
-  padding: 0 0 0 12px;
+  margin: var(--sp-2) 0 0;
+  padding: 0 0 0 var(--sp-1);
   border-left: 2px solid var(--line);
 }
 
+.appended li + li {
+  margin-top: var(--sp-2);
+}
+
 .appended time {
-  font-size: 12px;
+  font-size: var(--fs-s);
   color: var(--muted);
 }
 
 .appended p {
-  margin: 2px 0 0;
+  margin: var(--sp-1) 0 0;
 }
 
 .empty {
   color: var(--muted);
   text-align: center;
-  padding: 24px 0;
+  padding: var(--sp-3) 0;
 }
 
 /* 지나간 생각 찾기 */
 .tabs {
   display: flex;
-  gap: 4px;
+  gap: var(--sp-1);
   background: var(--line);
   border-radius: 12px;
-  padding: 4px;
-  margin-bottom: 12px;
+  padding: var(--sp-1);
+  margin-bottom: var(--sp-1);
 }
 
 .tab {
   flex: 1;
   font: inherit;
-  font-size: 14px;
+  font-size: var(--fs-m);
   border: none;
   background: none;
   color: var(--muted);
   border-radius: 9px;
-  padding: 6px 0;
+  padding: var(--sp-1) 0;
   cursor: pointer;
 }
 
@@ -293,9 +321,9 @@ h2 {
   color: inherit;
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 10px 12px;
+  padding: var(--sp-1) var(--sp-2);
   background: var(--card);
-  margin-bottom: 12px;
+  margin-bottom: var(--sp-2);
 }
 
 .search:focus {
@@ -304,17 +332,17 @@ h2 {
 }
 
 .find-emotions {
-  margin-bottom: 12px;
+  margin-bottom: var(--sp-2);
 }
 
 .chip .count {
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--fs-s);
 }
 
 .summary {
-  margin: 0 0 10px;
-  font-size: 13px;
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-m);
   color: var(--text);
 }
 
@@ -322,45 +350,45 @@ h2 {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 16px;
-  padding: 12px;
-  margin-bottom: 12px;
+  padding: var(--sp-2);
+  margin-bottom: var(--sp-2);
 }
 
 .calendar-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: var(--sp-1);
 }
 
 .month-nav {
   font: inherit;
-  font-size: 20px;
+  font-size: var(--fs-xl);
   line-height: 1;
   border: none;
   background: none;
   color: var(--muted);
-  padding: 4px 12px;
+  padding: var(--sp-1) var(--sp-2);
   cursor: pointer;
 }
 
 .calendar-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
+  gap: 0;
   text-align: center;
 }
 
 .weekday {
-  font-size: 12px;
+  font-size: var(--fs-s);
   color: var(--muted);
-  padding-bottom: 4px;
+  padding-bottom: var(--sp-1);
 }
 
 .day {
   position: relative;
   font: inherit;
-  font-size: 14px;
+  font-size: var(--fs-m);
   aspect-ratio: 1;
   border: none;
   border-radius: 999px;
@@ -381,7 +409,7 @@ h2 {
   bottom: 4px;
   width: 4px;
   height: 4px;
-  margin-left: -2px;
+  transform: translateX(-50%);
   border-radius: 999px;
   background: var(--accent);
 }
@@ -398,31 +426,31 @@ h2 {
 /* 로그인 · 계정 */
 .app-header {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--sp-1);
 }
 
 .sign-out {
   font: inherit;
-  font-size: 12px;
+  font-size: var(--fs-s);
   border: none;
   background: none;
   color: var(--muted);
   cursor: pointer;
-  padding: 4px 0;
+  padding: var(--sp-1) 0;
 }
 
 .sync-status {
-  margin: -8px 0 12px;
-  font-size: 12px;
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-s);
   color: var(--muted);
 }
 
 .login {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--sp-2);
   padding-top: 25vh;
 }
 
