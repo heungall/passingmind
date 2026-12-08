@@ -33,9 +33,10 @@ function ranked(counts: Map<string, number>): Count[] {
 /**
  * 최근 7일 통계. 취소선이 그어진 예전 내용은 빼고, 지금 내용과 덧붙인 내용만 센다.
  * 글이 쓰인 때를 기준으로 하므로, 고친 내용은 고친 일시, 덧붙인 내용은 덧붙인 일시로 본다.
+ * 사용자가 뺀 단어(hidden)는 세지 않는다.
  * 단어는 글 하나에서 한 번만 센다(서버가 글마다 중복 없이 준다).
  */
-export function weekStats(thoughts: Thought[], now: Date): WeekStats {
+export function weekStats(thoughts: Thought[], now: Date, hidden: ReadonlySet<string> = new Set()): WeekStats {
   const start = statsStart(now).getTime()
   const inWeek = (iso: string) => new Date(iso).getTime() >= start
   const words = new Map<string, number>()
@@ -47,7 +48,7 @@ export function weekStats(thoughts: Thought[], now: Date): WeekStats {
       pending++
       return
     }
-    for (const w of list) words.set(w, (words.get(w) ?? 0) + 1)
+    for (const w of list) if (!hidden.has(w)) words.set(w, (words.get(w) ?? 0) + 1)
   }
 
   for (const t of thoughts) {

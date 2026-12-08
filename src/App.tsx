@@ -195,7 +195,7 @@ export default function App({ userId, userName, onSignOut }: AppProps) {
   const [showAllEmotions, setShowAllEmotions] = useState(false)
   // 이 기기에 먼저 저장하고 계정(Firebase)에는 뒤에서 올리는 저장소
   const [store] = useState(() => createThoughtStore(userId))
-  const { thoughts: saved, unsynced } = useSyncExternalStore(store.subscribe, store.getSnapshot)
+  const { thoughts: saved, unsynced, hidden } = useSyncExternalStore(store.subscribe, store.getSnapshot)
   useEffect(() => store.start(), [store])
   const [openBox, setOpenBox] = useState<{ id: string; kind: BoxKind } | null>(null)
 
@@ -223,6 +223,15 @@ export default function App({ userId, userName, onSignOut }: AppProps) {
     return null
   }
 
+
+  /** 통계와 연결 화면에서 단어를 뺀다. 생각 글은 그대로다. */
+  function hideWord(word: string) {
+    store.setHidden([...hidden, word])
+  }
+
+  function showWord(word: string) {
+    store.setHidden(hidden.filter((w) => w !== word))
+  }
 
   const thoughts = [...saved].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 
@@ -352,9 +361,9 @@ export default function App({ userId, userName, onSignOut }: AppProps) {
         ))}
       </div>
 
-      {view === 'stats' && <Stats thoughts={saved} userName={userName} />}
+      {view === 'stats' && <Stats thoughts={saved} userName={userName} hidden={hidden} onHide={hideWord} onShow={showWord} />}
 
-      {view === 'graph' && <GraphView thoughts={saved} />}
+      {view === 'graph' && <GraphView thoughts={saved} hidden={hidden} onHide={hideWord} onShow={showWord} />}
 
       {view === 'thoughts' && (
       <>

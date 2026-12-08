@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import HiddenList from './HiddenList'
 import { buildGraph, GRAPH_SIZE, stepGraph, thoughtsWithWord } from './graph'
 import { formatDayHeading, formatTime, formatWhen } from './formatDate'
 import { currentText } from './thoughtStore'
@@ -6,8 +7,16 @@ import { dayKey } from './search'
 import type { Thought } from './types'
 
 /** 전체 기간의 단어를 점으로, 같은 생각에 함께 나온 단어를 선으로 보여준다. 점을 누르면 그 단어가 든 생각이 아래에 나온다. */
-export default function GraphView({ thoughts }: { thoughts: Thought[] }) {
-  const graph = useMemo(() => buildGraph(thoughts), [thoughts])
+interface GraphViewProps {
+  thoughts: Thought[]
+  /** 뺀 단어 */
+  hidden: string[]
+  onHide: (word: string) => void
+  onShow: (word: string) => void
+}
+
+export default function GraphView({ thoughts, hidden, onHide, onShow }: GraphViewProps) {
+  const graph = useMemo(() => buildGraph(thoughts, new Set(hidden)), [thoughts, hidden])
   const [picked, setPicked] = useState<string | null>(null)
   const pickedIndex = graph.nodes.findIndex((n) => n.word === picked)
 
@@ -114,7 +123,9 @@ export default function GraphView({ thoughts }: { thoughts: Thought[] }) {
         <p className="empty">
           {graph.pending > 0
             ? '단어를 아직 뽑는 중이에요. 잠시 뒤에 다시 와 주세요.'
-            : '아직 이어 볼 단어가 없어요. 생각을 몇 개 남겨 볼까요?'}
+            : hidden.length > 0
+              ? '보여 줄 단어가 없어요. 뺀 단어를 다시 보이게 할 수도 있어요.'
+              : '아직 이어 볼 단어가 없어요. 생각을 몇 개 남겨 볼까요?'}
         </p>
       ) : (
         <div className="graph">
@@ -174,6 +185,16 @@ export default function GraphView({ thoughts }: { thoughts: Thought[] }) {
           <p className="summary">
             '{picked}'가 든 생각이 {found.length}개 있어요.
           </p>
+          <button
+            type="button"
+            className="more graph-hide"
+            onClick={() => {
+              onHide(picked)
+              setPicked(null)
+            }}
+          >
+            이 단어 뺄래요
+          </button>
           <ul className="list">
             {found.map((t, i) => (
               <Fragment key={t.id}>
@@ -205,6 +226,7 @@ export default function GraphView({ thoughts }: { thoughts: Thought[] }) {
           </ul>
         </>
       )}
+      <HiddenList words={hidden} onShow={onShow} />
     </section>
   )
 }

@@ -126,14 +126,15 @@ export function stepGraph(graph: Graph, alpha: number, time: number) {
 }
 
 /** 전체 기간의 단어 그래프: 단어가 점, 같은 생각에 함께 나온 단어끼리 선 */
-export function buildGraph(thoughts: Thought[]): Graph {
+export function buildGraph(thoughts: Thought[], hidden: ReadonlySet<string> = new Set()): Graph {
   const counts = new Map<string, number>()
   const perThought: string[][] = []
   let pending = 0
   for (const t of thoughts) {
-    const { words, missing } = thoughtWords(t)
+    const { words: all, missing } = thoughtWords(t)
     if (missing) pending++
-    perThought.push([...words])
+    const words = [...all].filter((w) => !hidden.has(w)) // 뺀 단어는 점으로 그리지 않는다
+    perThought.push(words)
     for (const w of words) counts.set(w, (counts.get(w) ?? 0) + 1)
   }
 

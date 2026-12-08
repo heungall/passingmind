@@ -1,4 +1,6 @@
 import type { Thought } from './types'
+import { clearHidden } from './hiddenWords'
+import { WORDS_VERSION } from './wordFill'
 
 // 이 기기(브라우저)에 저장하는 곳. 계정마다 따로 둬서 한 기기를 여러 계정이 써도 섞이지 않는다.
 // 계정(Supabase)으로 올리는 일은 sync.ts가 한다.
@@ -13,14 +15,21 @@ const LEGACY_KEY = 'passingmind.thoughts.v1'
  * - 생각 전체 취소(canceled)는 만들지 않기로 해서 값을 버린다.
  */
 export function normalize(item: Thought & { emotion?: string; canceled?: boolean }): Thought {
+  // 지금과 다른 규칙으로 뽑은 단어는 버린다(다시 뽑게 된다). 도장이 없으면 예전 규칙이다.
+  const fresh = item.wordsVersion === WORDS_VERSION
+  const keep = <T extends { words?: string[] }>(x: T): T => {
+    const { words, ...rest } = x
+    return (fresh && Array.isArray(words) ? { ...rest, words } : rest) as T
+  }
   return {
     id: item.id,
     text: item.text,
-    ...(Array.isArray(item.words) && { words: item.words }),
+    ...(fresh && Array.isArray(item.words) && { words: item.words }),
+    ...(fresh && { wordsVersion: WORDS_VERSION }),
     emotions: Array.isArray(item.emotions) ? item.emotions : item.emotion ? [item.emotion] : [],
     createdAt: item.createdAt,
-    revisions: Array.isArray(item.revisions) ? item.revisions : [],
-    appended: Array.isArray(item.appended) ? item.appended : [],
+    revisions: Array.isArray(item.revisions) ? item.revisions.map(keep) : [],
+    appended: Array.isArray(item.appended) ? item.appended.map(keep) : [],
   }
 }
 
@@ -81,6 +90,7 @@ export function clearLegacy(): void {
 export function clearLocal(userId: string): void {
   localStorage.removeItem(cacheKey(userId))
   localStorage.removeItem(pendingKey(userId))
+  clearHidden(userId)
 }
 
 /** crypto.randomUUID는 https나 localhost에서만 있어서, 폰에서 http로 열 때를 위해 대신 만든다. */

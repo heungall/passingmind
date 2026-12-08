@@ -29,6 +29,8 @@
 1. **Firebase 승인된 도메인:** Firebase 콘솔 → Authentication → 설정 → 승인된 도메인 → **도메인 추가**에 Vercel 주소(`xxxx.vercel.app`, https:// 없이)를 넣는다.
 2. **Render 허용 주소:** Render 대시보드 → passingmind 서비스 → Environment → `ALLOWED_ORIGINS` 값 끝에 쉼표로 Vercel 주소(`https://xxxx.vercel.app`)를 이어 붙이고 저장한다. 예: `http://localhost:5173,https://xxxx.vercel.app` (서버가 다시 시작된다)
 
+3. **Firestore 보안 규칙:** 단어 빼기를 쓰려면 Firebase 콘솔 → Firestore Database → 규칙에 [firestore.rules](firestore.rules) 내용을 붙여 넣고 **게시**한다. (`users/{uid}/settings/hiddenWords` 문서를 본인만 읽고 쓰게 하는 규칙이 더해졌다. 게시하지 않으면 뺀 단어는 이 기기에만 저장되고 계정에는 올라가지 않는다.)
+
 ## 알아 둘 점
 
 - Vercel은 푸시할 때마다 **미리보기 주소**(`passingmind-git-xxx.vercel.app`)도 만든다. 이 주소들은 위 1, 2번에 넣지 않았으므로 로그인과 단어 뽑기가 안 된다. 실제로 쓰는 건 대표 주소(Production)로 한다.

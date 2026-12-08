@@ -1,4 +1,4 @@
-import { collection, doc, getDocs, writeBatch } from 'firebase/firestore'
+import { collection, doc, getDoc, getDocs, setDoc, writeBatch } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import {
   clearLegacy,
@@ -10,8 +10,9 @@ import {
   savePending,
 } from './thoughtStore'
 import type { Thought } from './types'
+import { EMPTY_HIDDEN, loadHidden, normalizeHidden, saveHidden, type HiddenWords } from './hiddenWords'
 import { mergeLists } from './merge'
-import { applyWords, clearWords, requestWords, textsMissingWords, WORDS_VERSION } from './wordFill'
+import { applyWords, requestWords, textsMissingWords } from './wordFill'
 import { WORDS_URL, wakeServer } from './wordsApi'
 
 /** 이 계정의 생각이 모인 곳: users/{uid}/thoughts */
@@ -44,7 +45,33 @@ export async function pushThoughts(userId: string, thoughts: Thought[]): Promise
   }
 }
 
+/** 뺀 단어가 저장된 곳: users/{uid}/settings/hiddenWords */
+const hiddenDoc = (userId: string) => doc(db!, 'users', userId, 'settings', 'hiddenWords')
+
+/** 계정에 저장된 뺀 단어를 가져온다. 아직 없으면 빈 값, 안 되면 null. */
+async function fetchHidden(userId: string): Promise<HiddenWords | null> {
+  if (!db) return null
+  try {
+    const snap = await getDoc(hiddenDoc(userId))
+    return snap.exists() ? normalizeHidden(snap.data()) : EMPTY_HIDDEN
+  } catch {
+    return null
+  }
+}
+
+async function pushHidden(userId: string, hidden: HiddenWords): Promise<boolean> {
+  if (!db) return true
+  try {
+    await setDoc(hiddenDoc(userId), hidden)
+    return true
+  } catch {
+    return false
+  }
+}
+
 export interface StoreSnapshot {
+  /** 통계와 연결 화면에서 뺀 단어 */
+  hidden: string[]
   thoughts: Thought[]
   /** 아직 계정에 올리지 못한 생각 수 */
   unsynced: number
@@ -71,26 +98,13 @@ export function createThoughtStore(userId: string) {
     }
   }
 
-  // 서버의 단어 뽑기 규칙이 바뀌었으면, 예전 규칙으로 뽑은 단어를 비우고 새로 뽑게 한다. (기기마다 한 번)
-  const versionKey = `passingmind.wordsVersion.${userId}`
-  if (localStorage.getItem(versionKey) !== WORDS_VERSION && thoughts.length > 0) {
-    const cleared = thoughts.map(clearWords)
-    if (saveLocal(userId, cleared)) {
-      thoughts = cleared
-      pending = new Set([...pending, ...cleared.map((t) => t.id)])
-      savePending(userId, pending)
-      localStorage.setItem(versionKey, WORDS_VERSION)
-    }
-  } else if (thoughts.length === 0) {
-    localStorage.setItem(versionKey, WORDS_VERSION)
-  }
-
-  let snapshot: StoreSnapshot = { thoughts, unsynced: pending.size }
+  let hidden = loadHidden(userId)
+  let snapshot: StoreSnapshot = { thoughts, unsynced: pending.size, hidden: hidden.words }
   const listeners = new Set<() => void>()
   let chain = Promise.resolve()
 
   function emit() {
-    snapshot = { thoughts, unsynced: pending.size }
+    snapshot = { thoughts, unsynced: pending.size, hidden: hidden.words }
     listeners.forEach((l) => l())
   }
 
@@ -164,6 +178,21 @@ export function createThoughtStore(userId: string) {
     setPending(new Set([...pending, ...differ]))
     emit()
     await push()
+    await syncHidden()
+  }
+
+  /** 뺀 단어를 계정과 맞춘다. 나중에 바꾼 쪽이 이긴다. */
+  async function syncHidden() {
+    const remote = await fetchHidden(userId)
+    if (remote === null) return
+    if (remote.updatedAt > hidden.updatedAt) {
+      if (saveHidden(userId, remote)) {
+        hidden = remote
+        emit()
+      }
+    } else if (hidden.updatedAt > remote.updatedAt) {
+      await pushHidden(userId, hidden)
+    }
   }
 
   return {
@@ -181,6 +210,16 @@ export function createThoughtStore(userId: string) {
       emit()
       void enqueue(push)
       void analyze()
+      return true
+    },
+
+    /** 뺀 단어 목록을 바꾼다. 이 기기에 저장하지 못하면 false. */
+    setHidden(words: string[]): boolean {
+      const next = { words: [...new Set(words)], updatedAt: new Date().toISOString() }
+      if (!saveHidden(userId, next)) return false
+      hidden = next
+      emit()
+      void enqueue(syncHidden)
       return true
     },
 

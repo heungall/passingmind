@@ -25,6 +25,7 @@ export function mergeThought(a: Thought, b: Thought): Thought {
   return normalize({
     ...a,
     ...(words && { words }),
+    wordsVersion: a.wordsVersion ?? b.wordsVersion,
     revisions: mergeByKey([...a.revisions, ...b.revisions], (r) => `${r.at}|${r.text}`).sort((x, y) =>
       x.at.localeCompare(y.at),
     ),

@@ -8,5 +8,10 @@ service cloud.firestore {
       allow read, create, update: if request.auth != null && request.auth.uid == uid;
       allow delete: if false;
     }
+    // 통계와 연결 화면에서 뺀 단어 목록(users/{uid}/settings/hiddenWords). 본인만 읽고 쓴다.
+    match /users/{uid}/settings/{docId} {
+      allow read, create, update: if request.auth != null && request.auth.uid == uid;
+      allow delete: if false;
+    }
   }
 }

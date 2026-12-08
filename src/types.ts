@@ -20,6 +20,8 @@ export interface Thought {
   text: string
   /** 처음 쓴 내용에서 뽑은 단어 (Revision.words와 같다) */
   words?: string[]
+  /** 단어를 뽑은 규칙 번호(wordFill.ts의 WORDS_VERSION). 이 번호가 지금과 다르면 단어를 버리고 새로 뽑는다. */
+  wordsVersion?: string
   /** 감정 단어(선택). 여러 개를 고를 수 있고, 안 적으면 빈 목록이다. */
   emotions: string[]
   createdAt: string // ISO 일시
