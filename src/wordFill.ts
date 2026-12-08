@@ -7,6 +7,22 @@ export const MAX_CHARS = 5000
 /** 서버가 잠들어 있으면 깨는 데 1분쯤 걸려서 넉넉히 기다린다. */
 const TIMEOUT_MS = 75_000
 
+/**
+ * 서버(server/words.py)의 단어 뽑기 규칙 번호. 규칙을 바꾸면 올려서, 이미 뽑아 둔 단어를 다시 뽑게 한다.
+ * 2: 사람 이름과 직함(윤주님, 팀장)을 뺀다.
+ */
+export const WORDS_VERSION = '2'
+
+/** 글마다 뽑아 둔 단어를 비운다(처음 글, 고친 글, 덧붙인 글). 글 내용은 그대로다. */
+export function clearWords(t: Thought): Thought {
+  const { words: _words, ...rest } = t
+  return {
+    ...rest,
+    revisions: t.revisions.map(({ words: _w, ...r }) => r),
+    appended: t.appended.map(({ words: _w, ...a }) => a),
+  }
+}
+
 /** 아직 단어를 못 뽑은 글들(처음 내용, 고친 내용, 덧붙인 내용). 같은 글은 한 번만. */
 export function textsMissingWords(thoughts: Thought[]): string[] {
   const texts = new Set<string>()

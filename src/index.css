@@ -490,3 +490,103 @@ h2 {
   margin: 0;
   color: var(--color-ink);
 }
+
+/* 통계: 흰 종이 한 장 안에서 옅은 선으로 나눈다 */
+.ranks {
+  background: var(--color-card);
+  border-radius: 16px;
+  padding: 0 var(--sp-2);
+}
+
+.rank h3 {
+  margin: 0;
+  padding: var(--sp-2) 0 var(--sp-1);
+  font-size: var(--fs-s);
+  font-weight: 700;
+}
+
+.rank + .rank h3 {
+  border-top: 1px solid var(--color-line);
+}
+
+.rank ol {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--sp-1);
+}
+
+.rank li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-1);
+  padding: 4px 0;
+}
+
+.rank-count {
+  flex-shrink: 0;
+  font-size: var(--fs-m);
+}
+
+.rank-count.top {
+  color: var(--color-sage);
+  font-weight: 700;
+}
+
+.stats-pending {
+  margin-top: var(--sp-1);
+}
+
+/* 연결: 단어가 점, 같은 생각에 함께 나온 단어끼리 선. 점은 먹색, 고른 점만 세이지색이다. */
+.graph {
+  background: var(--color-card);
+  border-radius: 16px;
+  padding: var(--sp-1);
+  margin-bottom: var(--sp-2);
+}
+
+.graph svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.graph-link {
+  stroke: var(--color-line);
+  stroke-width: 1;
+}
+
+.graph-link.on {
+  stroke: var(--color-sage);
+}
+
+.graph-node {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.graph-hit {
+  fill: none;
+  pointer-events: all;
+}
+
+.graph-dot {
+  fill: var(--color-ink);
+}
+
+.graph-node text {
+  font-size: var(--fs-s);
+  fill: var(--color-ink);
+  word-break: keep-all;
+}
+
+.graph-node:hover .graph-dot,
+.graph-node:focus-visible .graph-dot,
+.graph-node.selected .graph-dot {
+  fill: var(--color-sage);
+}
+
+.graph-node.selected text {
+  fill: var(--color-sage);
+  font-weight: 700;
+}

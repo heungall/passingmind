@@ -11,7 +11,7 @@ import {
 } from './thoughtStore'
 import type { Thought } from './types'
 import { mergeLists } from './merge'
-import { applyWords, requestWords, textsMissingWords } from './wordFill'
+import { applyWords, clearWords, requestWords, textsMissingWords, WORDS_VERSION } from './wordFill'
 import { WORDS_URL, wakeServer } from './wordsApi'
 
 /** 이 계정의 생각이 모인 곳: users/{uid}/thoughts */
@@ -69,6 +69,20 @@ export function createThoughtStore(userId: string) {
       savePending(userId, pending)
       clearLegacy()
     }
+  }
+
+  // 서버의 단어 뽑기 규칙이 바뀌었으면, 예전 규칙으로 뽑은 단어를 비우고 새로 뽑게 한다. (기기마다 한 번)
+  const versionKey = `passingmind.wordsVersion.${userId}`
+  if (localStorage.getItem(versionKey) !== WORDS_VERSION && thoughts.length > 0) {
+    const cleared = thoughts.map(clearWords)
+    if (saveLocal(userId, cleared)) {
+      thoughts = cleared
+      pending = new Set([...pending, ...cleared.map((t) => t.id)])
+      savePending(userId, pending)
+      localStorage.setItem(versionKey, WORDS_VERSION)
+    }
+  } else if (thoughts.length === 0) {
+    localStorage.setItem(versionKey, WORDS_VERSION)
   }
 
   let snapshot: StoreSnapshot = { thoughts, unsynced: pending.size }

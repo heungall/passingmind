@@ -13,9 +13,20 @@ import { copyText } from './copyText'
 import Calendar from './Calendar'
 import { AppendIcon, CopyIcon, EditIcon } from './icons'
 import { containsWord, dayKey, emotionCounts, isOnDay } from './search'
+import GraphView from './GraphView'
+import Stats from './StatsView'
 import { createThoughtStore } from './sync'
 import type { Thought } from './types'
 
+
+/** 화면 */
+type View = 'thoughts' | 'stats' | 'graph'
+
+const VIEWS: { id: View; label: string }[] = [
+  { id: 'thoughts', label: '생각' },
+  { id: 'stats', label: '통계' },
+  { id: 'graph', label: '연결' },
+]
 
 /** 지나간 생각을 찾는 방법 */
 type FindTab = 'all' | 'date' | 'word' | 'emotion'
@@ -177,6 +188,7 @@ interface AppProps {
 }
 
 export default function App({ userId, userName, onSignOut }: AppProps) {
+  const [view, setView] = useState<View>('thoughts')
   const [text, setText] = useState('')
   const [emotion, setEmotion] = useState('')
   const [notice, setNotice] = useState('')
@@ -325,6 +337,27 @@ export default function App({ userId, userName, onSignOut }: AppProps) {
         </p>
       )}
 
+      <div className="tabs" role="tablist" aria-label="화면">
+        {VIEWS.map(({ id, label }) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={view === id}
+            className={`tab${view === id ? ' selected' : ''}`}
+            onClick={() => setView(id)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {view === 'stats' && <Stats thoughts={saved} userName={userName} />}
+
+      {view === 'graph' && <GraphView thoughts={saved} />}
+
+      {view === 'thoughts' && (
+      <>
       <section className="composer" aria-label="생각 쓰기">
         <textarea
           value={text}
@@ -442,6 +475,8 @@ export default function App({ userId, userName, onSignOut }: AppProps) {
           </ul>
         )}
       </section>
+      </>
+      )}
     </main>
   )
 }
