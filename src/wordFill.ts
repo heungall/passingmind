@@ -11,8 +11,9 @@ const TIMEOUT_MS = 75_000
  * 서버(server/words.py)의 단어 뽑기 규칙 번호. 규칙을 바꾸면 올려서, 이미 뽑아 둔 단어를 다시 뽑게 한다.
  * 2: 사람 이름과 직함(윤주님, 팀장)을 뺀다.
  * 3: 모든 글의 단어를 처음부터 다시 뽑는다(2026-12-08, 예전 단어가 남아 있어서).
+ * 4: 서버를 새 규칙으로 올린 뒤 한 번 더 다시 뽑는다(3번은 예전 규칙의 서버가 뽑았다).
  */
-export const WORDS_VERSION = '3'
+export const WORDS_VERSION = '4'
 
 /** 아직 단어를 못 뽑은 글들(처음 내용, 고친 내용, 덧붙인 내용). 같은 글은 한 번만. */
 export function textsMissingWords(thoughts: Thought[]): string[] {
